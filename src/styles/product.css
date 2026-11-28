@@ -167,7 +167,7 @@
 }
 .hero__inner {
 	padding-top: 64px;
-	padding-bottom: 88px;
+	padding-bottom: 48px;
 	display: flex;
 	flex-wrap: wrap;
 	align-items: center;
@@ -203,17 +203,6 @@
 	margin: 0 0 22px;
 	color: var(--accent);
 }
-/* The chip and, beside it, the quiet way to the price (issue #71). */
-.hero__top {
-	display: flex;
-	flex-wrap: wrap;
-	align-items: center;
-	gap: 0 18px;
-	margin: 0 0 22px;
-}
-.hero__text .hero__top .chip {
-	margin: 0;
-}
 .hero__terms {
 	display: inline-block;
 	padding: 8px 0;
@@ -245,29 +234,155 @@
 	line-height: 1.55;
 	color: var(--text);
 }
-/* The quiet line under the hero sentence: what kinds of institution Tabula is for (plain text), and the same box for the
- * quiet link to the example site when there is one (a 44 px tap target on phones, §15). */
-.hero__kinds {
-	margin: 12px 0 0;
-	font-size: 16px;
-	line-height: 1.45;
-	color: var(--text);
-	text-wrap: balance;
+/* How the site is set up (owner, 2026-11-28): ink and a little bolder than the sentence above it, so it is read on the
+ * first screen; no box, no marker. */
+.hero__bundle {
+	margin: 14px 0 0;
+	max-width: 560px;
+	font-size: 18px;
+	line-height: 1.5;
+	font-weight: 600;
+	color: var(--ink);
 }
-.hero__kinds a {
+/* The price right under the buttons (owner, 2026-11-28): the sum in the display face, then what it holds and the way to the
+ * section «Ціна». */
+.hero__price {
+	margin: 20px 0 0;
+	max-width: 560px;
+	font-size: 16px;
+	line-height: 1.5;
+	color: var(--text);
+}
+.hero__sum {
+	font-family: var(--display);
+	font-weight: 650;
+	font-size: 24px;
+	letter-spacing: -0.02em;
+	color: var(--ink);
+	white-space: nowrap;
+}
+/* Inside a sentence: an inline link (exempt from the 44 px rule of §15), so the lines keep their rhythm on phones. */
+.hero__price .hero__terms {
+	display: inline;
+	min-height: 0;
+	margin-left: 4px;
+	padding: 0;
+	font-size: inherit;
+	white-space: nowrap;
+}
+/* Risk reversal right under the price (research of 2026-11-28: the switch is held back by anxiety; say plainly what
+ * does not bind and how to leave). */
+.hero__safe {
+	margin: 6px 0 0;
+	max-width: 560px;
+	font-size: 15px;
+	line-height: 1.5;
+	color: var(--text);
+}
+/* The quiet link to a read-only example site, when there is one (a 44 px tap target on phones, §15). */
+.hero__example {
+	margin: 8px 0 0;
+}
+.hero__example a {
 	display: inline-block;
 	padding: 8px 0;
 	font-size: 16px;
-	line-height: 1.45;
 	font-weight: 600;
 	color: var(--text);
 	text-decoration: underline;
 	text-decoration-color: #b9c5c2;
 	text-underline-offset: 4px;
 }
-.hero__kinds a:hover {
+.hero__example a:hover {
 	color: var(--accent);
 	text-decoration-color: currentColor;
+}
+/* On phones the text above the laptop is kept short, so the laptop (the LCP image) still starts on the first screen at
+ * 390×844 (npm run budget); the buttons take the whole row, one under the other. */
+@media (max-width: 480px) {
+	.hero__sub {
+		margin-top: 16px;
+		font-size: 18px;
+		line-height: 1.5;
+	}
+	.hero__bundle {
+		margin-top: 10px;
+		font-size: 16px;
+		line-height: 1.45;
+	}
+	.hero__buttons .btn {
+		flex: 1 1 100%;
+		justify-content: center;
+	}
+	.hero__price {
+		margin-top: 14px;
+		font-size: 15px;
+	}
+	.hero__sum {
+		font-size: 22px;
+	}
+}
+/* Under the laptop (owner, 2026-11-28): what Tabula does better, four links to the sections, in one framed strip divided
+ * by hairlines like a line of a form; then «Для кого». No icons, no tint. */
+.hero__more {
+	padding-bottom: 72px;
+}
+.hero__label {
+	margin: 0 0 12px;
+	font-family: var(--display);
+	font-weight: 650;
+	font-size: 22px;
+	letter-spacing: -0.01em;
+	color: var(--ink);
+}
+
+.hero__kinds {
+	margin: 22px 0 0;
+	display: flex;
+	flex-wrap: wrap;
+	align-items: baseline;
+	gap: 6px 20px;
+}
+.hero__kinds-label {
+	margin: 0;
+	font-size: 15px;
+	font-weight: 600;
+	color: #5c636a;
+}
+.hero__kinds ul {
+	margin: 0;
+	padding: 0;
+	list-style: none;
+	display: flex;
+	flex-wrap: wrap;
+	gap: 6px 0;
+}
+.hero__kinds li {
+	font-size: 16px;
+	font-weight: 600;
+	color: var(--ink);
+}
+.hero__kinds li + li::before {
+	content: '·';
+	margin: 0 12px;
+	color: #b4bab6;
+}
+@media (max-width: 600px) {
+	/* One kind per line: separators would land at the start of a wrapped line. */
+	.hero__kinds {
+		display: block;
+	}
+	.hero__kinds ul {
+		margin-top: 6px;
+		flex-direction: column;
+		gap: 4px;
+	}
+	.hero__kinds li + li::before {
+		content: none;
+	}
+	.hero__more {
+		padding-bottom: 56px;
+	}
 }
 .hero__buttons {
 	display: flex;
@@ -300,77 +415,180 @@
 	border-radius: 20px;
 }
 /* ---------------------------------------------------------------------------------------------
- * 7. «З чого почати» (issue #76 removed the four-things strip and the kinds tiles).
+ * 7. The home's shared patterns (owner, 2026-11-28, after a design review: «один строгий вчительсько-навчальний стиль»).
+ * Every numbered section opens the same way (a hairline, the number, the H2, one lead: `.section-head`) and uses only
+ * these patterns: rows divided by hairlines (`.rows`), numbered steps (`.numbered`), step tabs beside a picture
+ * (`.showcase`, `.tabs`), a plain list (`.plain-list`), and one frame for the price card and the request. Links are
+ * green, underlined, without arrows; one «more» link at most, as the section's last line (`.section-more`).
  * --------------------------------------------------------------------------------------------- */
-/* «З чого почати» (section 2c): four entries, each a whole link with a rule above it, no box. */
-.roles__inner {
-	padding-top: 48px;
-	padding-bottom: 8px;
-}
-.roles__head .lead {
+.section-head {
 	max-width: 760px;
-	margin-top: 10px;
+	margin-bottom: 32px;
 }
-.roles__grid {
-	margin-top: 24px;
-	display: grid;
-	grid-template-columns: repeat(4, minmax(0, 1fr));
-	gap: 0 32px;
+.section-head .lead {
+	margin-top: 12px;
 }
-.roles__card {
-	display: flex;
-	flex-direction: column;
-	padding: 16px 0 8px;
+.section-more {
+	margin: 24px 0 0;
+}
+.section-more a,
+.look__link {
+	display: inline-flex;
+	align-items: center;
+	min-height: 44px;
+	font-size: 16px;
+	font-weight: 600;
+	color: var(--accent);
+	text-decoration: underline;
+	text-underline-offset: 4px;
+}
+/* Rows: what · the sentence · the links. A 1 px ink rule on top, hairlines between rows; stacked below 900 px. */
+.rows {
 	border-top: 1px solid var(--ink);
-	text-decoration: none;
-	color: inherit;
 }
-.roles__title {
+.rows__row {
+	display: grid;
+	grid-template-columns: minmax(0, 260px) minmax(0, 1fr) minmax(0, 240px);
+	gap: 4px 32px;
+	align-items: baseline;
+	padding: 14px 0;
+	border-bottom: 1px solid var(--line);
+}
+.rows__row--two {
+	grid-template-columns: minmax(0, 260px) minmax(0, 1fr);
+}
+.rows__row p {
+	margin: 0;
+}
+.rows__what {
+	font-size: 17px;
+	line-height: 1.45;
+	font-weight: 650;
+	color: var(--ink);
+}
+.rows__what a {
+	display: inline-flex;
+	align-items: center;
+	min-height: 44px;
+	color: var(--accent);
+	text-decoration: underline;
+	text-underline-offset: 4px;
+}
+.rows__text {
+	font-size: 16px;
+	line-height: 1.6;
+	color: var(--text);
+}
+.rows__links {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0 20px;
+}
+.rows__links a {
+	display: inline-flex;
+	align-items: center;
+	min-height: 44px;
+	font-size: 16px;
+	font-weight: 600;
+	color: var(--accent);
+	text-decoration: underline;
+	text-underline-offset: 4px;
+}
+@media (max-width: 900px) {
+	.rows__row,
+	.rows__row--two {
+		grid-template-columns: minmax(0, 1fr);
+		padding: 14px 0 6px;
+	}
+}
+/* Numbered steps: a 28 px tinted circle with the digit, the step's title, its text. No frames. */
+.numbered {
+	margin: 0;
+	padding: 0;
+	list-style: none;
+	counter-reset: step;
+	display: grid;
+	gap: 24px;
+	max-width: 860px;
+}
+.numbered > li {
+	counter-increment: step;
+	position: relative;
+	padding-left: 48px;
+}
+.numbered > li::before {
+	content: counter(step);
+	position: absolute;
+	left: 0;
+	top: 0;
+	width: 30px;
+	height: 30px;
+	border-radius: 50%;
+	background: var(--tint);
+	color: var(--accent);
+	font-family: var(--display);
+	font-weight: 650;
+	font-size: 16px;
+	line-height: 30px;
+	text-align: center;
+}
+.numbered__title {
 	margin: 0;
 	font-family: var(--display);
 	font-weight: 650;
-	font-size: 18px;
-	line-height: 1.3;
+	font-size: 20px;
+	line-height: 1.5;
 	letter-spacing: -0.01em;
 	color: var(--ink);
 }
-.roles__text {
-	margin: 8px 0 0;
-	flex: 1 1 auto;
-	font-size: 15px;
-	line-height: 1.55;
+.numbered > li > p,
+.numbered__way p {
+	margin: 6px 0 0;
+	font-size: 16px;
+	line-height: 1.6;
 	color: var(--text);
 }
-/* The short way to the templates, under the four entries (issue #71). */
-.roles__templates {
-	margin: 18px 0 0;
+.numbered__ways {
+	margin-top: 14px;
+	border-top: 1px solid var(--line);
 }
-.roles__templates a {
-	display: inline-block;
-	padding: 10px 0;
-	font-size: 16px;
-	font-weight: 700;
+.numbered__way {
+	padding: 14px 0;
+	border-bottom: 1px solid var(--line);
+}
+.numbered__way .numbered__way-title {
+	margin: 0;
+	font-size: 17px;
+	font-weight: 650;
+	color: var(--ink);
+}
+.numbered__way-note {
+	margin-left: 10px;
+	font-size: 14px;
+	font-weight: 600;
 	color: var(--accent);
-	text-decoration: underline;
-	text-underline-offset: 4px;
+	white-space: nowrap;
 }
-[data-product-page] a.roles__card:hover {
-	color: inherit;
+/* A plain list of facts: a round bullet in the edge colour, no bold lead-ins. */
+.plain-list {
+	margin: 0;
+	padding: 0 0 0 20px;
+	list-style: disc;
+	font-size: 17px;
+	line-height: 1.6;
+	color: var(--text);
 }
-[data-product-page] a.roles__card:hover .roles__title {
-	color: var(--accent);
-	text-decoration: underline;
-	text-underline-offset: 4px;
+.plain-list li + li {
+	margin-top: 10px;
 }
-@media (max-width: 1000px) {
-	.roles__grid {
-		grid-template-columns: repeat(2, minmax(0, 1fr));
-	}
+.plain-list li::marker {
+	color: var(--edge);
 }
-@media (max-width: 600px) {
-	.roles__grid {
-		grid-template-columns: minmax(0, 1fr);
-	}
+.figure-note {
+	margin: 10px 0 0;
+	font-size: 14px;
+	line-height: 1.5;
+	color: var(--text);
 }
 
 /* ---------------------------------------------------------------------------------------------
@@ -436,44 +654,6 @@
 }
 
 /* The «what to do next» row between two sections of the home (NextStep.astro). */
-.nextstep {
-	display: flex;
-	flex-wrap: wrap;
-	align-items: center;
-	justify-content: space-between;
-	gap: 14px 24px;
-	padding: 22px 28px;
-	border: 1px solid var(--line);
-	border-radius: 8px;
-	background: var(--surface);
-}
-.nextstep__text {
-	margin: 0;
-	flex: 1 1 320px;
-	font-weight: 600;
-	font-size: 18px;
-	line-height: 1.35;
-	color: var(--ink);
-}
-.nextstep__actions {
-	margin: 0;
-	display: flex;
-	flex-wrap: wrap;
-	gap: 10px;
-}
-.nextstep__actions .btn {
-	padding: 12px 22px;
-	font-size: 16px;
-	min-height: 44px;
-	box-sizing: border-box;
-	display: inline-flex;
-	align-items: center;
-}
-@media (max-width: 560px) {
-	.nextstep {
-		padding: 20px;
-	}
-}
 
 /* ---------------------------------------------------------------------------------------------
  * 9. ШІ-помічник.
@@ -1648,6 +1828,40 @@
 	background: currentColor;
 	vertical-align: 0.05em;
 }
+/* «Без доплат» (owner, 2026-11-28): what people expect to pay for on top, each with 0 ₴ on the right in the display face,
+ * hairlines between the rows like a line of an estimate. */
+.price-card__free-title {
+	margin: 24px 0 0;
+	padding-top: 20px;
+	border-top: 1px solid var(--line);
+	font-size: 15px;
+	font-weight: 700;
+	color: var(--ink);
+}
+.price-card__free {
+	margin: 8px 0 0;
+	padding: 0;
+	list-style: none;
+}
+.price-card__free li {
+	display: flex;
+	align-items: baseline;
+	justify-content: space-between;
+	gap: 16px;
+	padding: 10px 0;
+	border-bottom: 1px solid var(--line);
+	font-size: 16px;
+	font-weight: 600;
+	color: var(--ink);
+}
+.price-card__zero {
+	font-family: var(--display);
+	font-weight: 650;
+	font-size: 20px;
+	letter-spacing: -0.01em;
+	color: var(--accent);
+	white-space: nowrap;
+}
 .price-card .btn-block {
 	margin-top: 26px;
 }
@@ -1689,40 +1903,6 @@
 	font-size: 17px;
 	line-height: 1.6;
 	color: var(--text);
-}
-.contact__inner {
-	max-width: 820px;
-	margin: 0 auto;
-	padding: 40px 24px 72px;
-}
-.contact__box {
-	display: flex;
-	flex-wrap: wrap;
-	gap: 16px 32px;
-	align-items: center;
-	border: 1px solid var(--line);
-	background: var(--surface);
-	border-radius: 8px;
-	padding: 26px 28px;
-}
-.contact__box > div:first-child {
-	flex: 1 1 340px;
-	min-width: 0;
-}
-.contact__title {
-	margin: 0;
-	font-weight: 800;
-	font-size: 19px;
-}
-.contact__text {
-	margin: 6px 0 0;
-	font-size: 16px;
-	line-height: 1.55;
-	color: var(--text);
-}
-.contact__box .btn {
-	font-size: 17px;
-	padding: 14px 22px;
 }
 .request__inner {
 	padding-top: 24px;
@@ -1805,15 +1985,13 @@
 @media (max-width: 900px) {
 	.btn,
 	.tab,
-	.hero__kinds a,
+	.hero__example a,
 	.hero__terms,
-	.roles__templates a,
 	.law__text a.quiet {
 		min-height: 44px;
 		box-sizing: border-box;
 	}
-	.hero__terms,
-	.roles__templates a {
+	.hero__terms {
 		display: inline-flex;
 		align-items: center;
 	}
@@ -1893,12 +2071,12 @@
 }
 
 /* Staggering without time delays: each item's index (--i) shifts its own scroll range. */
-:is(.ticks, .panel__notes, .price-card__list, .why__table, .roles__grid, .steps) > :nth-child(1) { --i: 0; }
-:is(.ticks, .panel__notes, .price-card__list, .why__table, .roles__grid, .steps) > :nth-child(2) { --i: 1; }
-:is(.ticks, .panel__notes, .price-card__list, .why__table, .roles__grid, .steps) > :nth-child(3) { --i: 2; }
-:is(.ticks, .panel__notes, .price-card__list, .why__table, .roles__grid, .steps) > :nth-child(4) { --i: 3; }
-:is(.ticks, .panel__notes, .price-card__list, .why__table, .roles__grid, .steps) > :nth-child(5) { --i: 4; }
-:is(.ticks, .panel__notes, .price-card__list, .why__table, .roles__grid, .steps) > :nth-child(6) { --i: 5; }
+:is(.ticks, .panel__notes, .price-card__list, .why__table, .rows, .steps) > :nth-child(1) { --i: 0; }
+:is(.ticks, .panel__notes, .price-card__list, .why__table, .rows, .steps) > :nth-child(2) { --i: 1; }
+:is(.ticks, .panel__notes, .price-card__list, .why__table, .rows, .steps) > :nth-child(3) { --i: 2; }
+:is(.ticks, .panel__notes, .price-card__list, .why__table, .rows, .steps) > :nth-child(4) { --i: 3; }
+:is(.ticks, .panel__notes, .price-card__list, .why__table, .rows, .steps) > :nth-child(5) { --i: 4; }
+:is(.ticks, .panel__notes, .price-card__list, .why__table, .rows, .steps) > :nth-child(6) { --i: 5; }
 .faq__inner > .faq-item:nth-of-type(1) { --i: 0; }
 .faq__inner > .faq-item:nth-of-type(2) { --i: 1; }
 .faq__inner > .faq-item:nth-of-type(3) { --i: 2; }
@@ -1925,14 +2103,14 @@
 
 		/* 1. Reveal: sections rise ~24 px with a fade over entry 0–40 %; items follow one after another. */
 		.reveal,
-		:is(.ticks, .panel__notes, .price-card__list, .why__table, .roles__grid, .steps) > *,
+		:is(.ticks, .panel__notes, .price-card__list, .why__table, .rows, .steps) > *,
 		.faq__inner > .faq-item {
 			animation-name: rise;
 			animation-timing-function: linear;
 			animation-fill-mode: both;
 		}
 		.reveal,
-		:is(.ticks, .panel__notes, .price-card__list, .why__table, .roles__grid, .steps) > *,
+		:is(.ticks, .panel__notes, .price-card__list, .why__table, .rows, .steps) > *,
 		.faq__inner > .faq-item {
 			animation-timeline: view();
 		}
@@ -1940,7 +2118,7 @@
 			animation-range-start: entry 0%;
 			animation-range-end: entry 40%;
 		}
-		:is(.ticks, .panel__notes, .price-card__list, .why__table, .roles__grid, .steps) > *,
+		:is(.ticks, .panel__notes, .price-card__list, .why__table, .rows, .steps) > *,
 		.faq__inner > .faq-item {
 			animation-range-start: entry calc(var(--i, 0) * 5%);
 			animation-range-end: entry calc(40% + var(--i, 0) * 5%);
@@ -2690,11 +2868,11 @@ main[data-home] > section:not(.hero) h2.law__title::before {
 	color: #5c636a;
 }
 @media (min-width: 1360px) {
-	main[data-home] > section:not(.hero):not(#docs) h2.h2,
+	main[data-home] > section:not(.hero) h2.h2,
 	main[data-home] > section:not(.hero) h2.law__title {
 		position: relative;
 	}
-	main[data-home] > section:not(.hero):not(#docs) h2.h2::before,
+	main[data-home] > section:not(.hero) h2.h2::before,
 	main[data-home] > section:not(.hero) h2.law__title::before {
 		position: absolute;
 		right: calc(100% + 28px);
@@ -2724,4 +2902,305 @@ main[data-home] > #price + section {
 #price .price-card,
 #meals .showcase__tab[aria-selected='true'] {
 	background: #ffffff;
+}
+
+/* ---------------------------------------------------------------------------------------------
+ * 21. One rhythm for the home (owner, 2026-11-28, after the design review). Every numbered section has the same top and
+ * bottom space whatever its own inner class says; the patterns of §7 replace the frames, ticks and chips that differed
+ * from section to section.
+ * --------------------------------------------------------------------------------------------- */
+main[data-home] > section:not(.hero):not(#request) > :first-child {
+	padding-top: 72px;
+}
+main[data-home] > section:not(.hero):not(#request) > :last-child {
+	padding-bottom: 88px;
+}
+@media (max-width: 700px) {
+	main[data-home] > section:not(.hero):not(#request) > :first-child {
+		padding-top: 56px;
+	}
+	main[data-home] > section:not(.hero):not(#request) > :last-child {
+		padding-bottom: 64px;
+	}
+}
+/* The heading and its lead in the step-tab sections and «Шаблони». */
+.showcase__head .lead,
+.look__head .lead {
+	max-width: 760px;
+}
+.look__head {
+	align-items: flex-end;
+}
+/* «Розділи за статтею 30»: the standard heading; the figure is a quiet line of the band, not a hero metric. */
+.law__figure {
+	font-size: 48px;
+}
+.law__figure span {
+	margin-top: 6px;
+	font-size: 15px;
+	font-weight: 600;
+	letter-spacing: 0;
+}
+.law__text .lead {
+	margin-top: 12px;
+}
+/* «Порівняння»: the same type as the other rows. */
+.why__who {
+	font-size: 17px;
+	line-height: 1.45;
+	font-weight: 650;
+	color: var(--ink);
+}
+.why__ours {
+	font-size: 16px;
+	color: var(--ink);
+}
+/* «Ціна»: the text starts at the top, beside the card. */
+.price__inner {
+	align-items: flex-start;
+}
+.price__text .lead {
+	margin-top: 12px;
+	font-size: 18px;
+	color: var(--text);
+}
+/* «Часті запитання» on the page's grid like every other section; the answers keep a reading width. */
+.faq__inner {
+	max-width: 1200px;
+	margin: 0 auto;
+	padding-left: 24px;
+	padding-right: 24px;
+}
+.faq__inner > .faq-item,
+.faq__contact {
+	max-width: 820px;
+}
+.faq__contact {
+	margin: 28px 0 0;
+	font-size: 17px;
+	line-height: 1.6;
+	color: var(--text);
+}
+.faq__contact a {
+	font-weight: 600;
+	color: var(--accent);
+	text-underline-offset: 4px;
+}
+/* ШІ-помічник: no grid paper; the three steps are numbered steps without frames; one bullet colour. */
+.assistant-panel {
+	background-image: none;
+}
+.assist-flow__step {
+	background: none;
+	border: 0;
+	border-radius: 0;
+	padding: 0;
+}
+.assist-flow__n {
+	background: var(--tint);
+	color: var(--accent);
+	font-family: var(--display);
+	font-weight: 650;
+}
+.assist-flow__title {
+	font-size: 18px;
+}
+.assist-flow__text {
+	font-size: 16px;
+}
+.assist-can li::marker {
+	color: var(--edge);
+}
+.plain-list.assist-data {
+	margin-top: 16px;
+	font-size: 16px;
+}
+/* «Панель керування»: the four lines under the scene as a plain list in two columns. */
+.panel__notes {
+	list-style: disc;
+	padding-left: 20px;
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+	gap: 10px 40px;
+	font-size: 16px;
+	max-width: 860px;
+}
+.panel__notes li::marker {
+	color: var(--edge);
+}
+@media (max-width: 700px) {
+	.panel__notes {
+		grid-template-columns: minmax(0, 1fr);
+	}
+}
+/* The assistant's state stands under the lead, as a dot and a word. */
+.assistant__head .assistant__status {
+	margin-top: 12px;
+}
+/* The assistant's three blocks fold under one «Докладніше» line (owner, 2026-11-28: less text on the home). */
+.assist-more {
+	display: block;
+	margin-top: 48px;
+	border-top: 1px solid var(--line);
+	border-bottom: 1px solid var(--line);
+}
+.assist-more__summary {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 16px;
+	min-height: 44px;
+	padding: 16px 0;
+	cursor: pointer;
+	list-style: none;
+	font-size: 18px;
+	font-weight: 650;
+	color: var(--ink);
+}
+.assist-more__summary::-webkit-details-marker {
+	display: none;
+}
+.assist-more__summary::after {
+	content: '+';
+	font-size: 22px;
+	font-weight: 600;
+	color: var(--accent);
+}
+.assist-more[open] > .assist-more__summary::after {
+	content: '−';
+}
+.assist-more[open] > :not(summary) {
+	margin-top: 24px;
+	margin-bottom: 32px;
+}
+/* The two actions again after «Як почати», then the quiet «more» link. */
+.ways__actions {
+	margin-top: 32px;
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 12px 16px;
+}
+.ways__more {
+	display: inline-flex;
+	align-items: center;
+	min-height: 44px;
+	margin-left: 8px;
+	font-size: 16px;
+	font-weight: 600;
+	color: var(--accent);
+	text-decoration: underline;
+	text-underline-offset: 4px;
+}
+@media (max-width: 480px) {
+	.ways__actions .btn {
+		flex: 1 1 100%;
+		justify-content: center;
+	}
+	.ways__more {
+		margin-left: 0;
+	}
+}
+/* The hero's offer (owner, 2026-11-28: the price line looked scattered): a hairline, the sum beside two short lines (the
+ * period, what it holds), then the risk line with «Умови й ціна →» in the link colour of the page. */
+.hero__offer {
+	margin-top: 24px;
+	max-width: 560px;
+	padding-top: 18px;
+	border-top: 1px solid var(--line);
+}
+.hero__offer .hero__price {
+	margin: 0;
+	display: flex;
+	align-items: center;
+	gap: 16px;
+	font-size: 15px;
+}
+.hero__offer .hero__sum {
+	font-size: 34px;
+	line-height: 1;
+}
+.hero__per {
+	display: flex;
+	flex-direction: column;
+	gap: 2px;
+	line-height: 1.35;
+	color: var(--text);
+}
+.hero__per-main {
+	font-weight: 600;
+	color: var(--ink);
+}
+.hero__offer .hero__safe {
+	margin: 12px 0 0;
+	font-size: 15px;
+	line-height: 1.5;
+}
+.hero__offer .hero__terms {
+	display: inline;
+	min-height: 0;
+	margin-left: 4px;
+	padding: 0;
+	font-size: inherit;
+	font-weight: 600;
+	color: var(--accent);
+	text-decoration-color: currentColor;
+	white-space: nowrap;
+}
+@media (max-width: 480px) {
+	.hero__offer {
+		margin-top: 18px;
+		padding-top: 14px;
+	}
+	.hero__offer .hero__sum {
+		font-size: 26px;
+	}
+	.hero__offer .hero__price {
+		font-size: 14px;
+		gap: 10px;
+	}
+	.hero__offer .hero__safe {
+		font-size: 14px;
+	}
+}
+/* «Від авторів» (owner, 2026-11-28): a letter in a reading column, a little larger than body text, signed by hand. */
+.authors__letter {
+	max-width: 720px;
+}
+.authors__letter .h2 {
+	margin-bottom: 24px;
+}
+.authors__letter p {
+	margin: 0 0 14px;
+	font-size: 19px;
+	line-height: 1.6;
+	color: var(--ink);
+}
+.authors__letter a {
+	font-weight: 600;
+	color: var(--accent);
+	text-underline-offset: 4px;
+}
+.authors__letter .authors__sign {
+	margin: 22px 0 0;
+	font-family: 'Caveat', cursive;
+	font-size: 34px;
+	line-height: 1.1;
+	color: var(--accent);
+}
+@media (max-width: 480px) {
+	.authors__letter p {
+		font-size: 17px;
+	}
+}
+/* Phones: real slack above the fold (2026-11-29). The hero's phone picture must start inside 390×844 (npm run budget)
+ * also where the text renders a little wider than on the author's Mac (CI's Linux Chromium put it below the fold at
+ * 17 px of slack). Less top space, a smaller gap between the text and the pictures. */
+@media (max-width: 480px) {
+	.hero__inner {
+		padding-top: 44px;
+		gap: 28px;
+	}
+	.hero__text .chip {
+		margin-bottom: 16px;
+	}
 }

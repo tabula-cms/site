@@ -1,0 +1,26 @@
+---
+// «Від авторів» (owner, 2026-11-28), right before «Ціна»: a short letter from the people who make Tabula, the honest
+// stand-in for testimonials while the pilot has none. Facts only from «Про проєкт» (a Ukrainian lyceum, 2026, teachers who
+// can program, the lyceum's own site runs on Tabula and they keep it themselves); no school or person is named (project
+// rule). The signature is in Caveat, the hand of the menu sheet in «Харчування».
+import { offer } from '../../../config/offer.mjs';
+---
+
+<section id="vid-avtoriv" class="anchor" aria-labelledby="authors-title">
+	<div class="wrap authors__inner">
+		<div class="reveal authors__letter">
+			<h2 class="h2" id="authors-title">Від авторів</h2>
+			<p>Ми — учителі українського ліцею, які вміють програмувати.</p>
+			<p>
+				У 2026 році ми готували новий сайт свого закладу й побачили, скільки часу забирають документи за статтею 30, меню й
+				новини. Так зʼявилася Tabula.
+			</p>
+			<p>Сайт нашого ліцею вже працює на ній, і ведемо ми його самі — так само, як ви вестимете свій.</p>
+			<p>
+				<a href={`mailto:${offer.supportEmail}`}>Пишіть нам</a>, що незручно: кожне виправлення одразу отримують усі сайти на
+				Tabula.
+			</p>
+			<p class="authors__sign">Автори Tabula</p>
+		</div>
+	</div>
+</section>

@@ -1,9 +1,12 @@
 ---
-// Section 11: Часті запитання. Five, as in the mockup; «Коли запрацює ШІ-помічник?» is dropped
-// when `offer.assistantStatus` is 'on'.
+// Часті запитання. Ordered by the worries that hold a head back from switching (owner, 2026-11-28, after the research of
+// the same day): the old site and the address, who pays (never the parents), whose service and where the data are, the
+// end of the pilot, leaving, paying through the treasury, who answers when the site is down; the assistant last.
+// Seven questions (owner, 2026-11-28): the end of the pilot and paying from the budget are one, the assistant's two are one
+// («Коли запрацює…» part only while `offer.assistantStatus` is not 'on'); the contact line points to the role pages for more.
 import { existsSync } from 'node:fs';
 import path from 'node:path';
-import { offer, exitText, formatDateLongYear, formatUah, nextDay } from '../../../config/offer.mjs';
+import { offer, exitText, formatDateLongYear, formatUah, nextDay, withinWorkingDays } from '../../../config/offer.mjs';
 
 const base = import.meta.env.BASE_URL;
 const root = base.endsWith('/') ? base : `${base}/`;
@@ -15,34 +18,49 @@ const paidFrom = nextDay(offer.pilotUntil);
 ---
 
 <section id="faq" class="anchor">
-	<div class="faq__inner">
-		<h2 class="reveal h2">Часті запитання</h2>
+	<div class="wrap faq__inner">
+		<div class="reveal section-head">
+			<h2 class="h2">Часті запитання</h2>
+			<p class="lead">Відповіді на те, про що зазвичай питають перед заявкою.</p>
+		</div>
 		<details class="faq-item">
-			<summary>Що буде після {formatDateLongYear(offer.pilotUntil)}?<span class="plus" aria-hidden="true">+</span></summary>
-			<p>З {formatDateLongYear(paidFrom)} — {formatUah(offer.priceYearUah)} на рік за договором. Не захочете продовжувати — не продовжуйте.</p>
+			<summary>Що буде зі старим сайтом і адресою?<span class="plus" aria-hidden="true">+</span></summary>
+			<p>Старий сайт працює, доки новий не готовий. Переносимо його ми, без доплат. Новий сайт може працювати на вашому власному домені: що змінити в налаштуваннях домену, підкажемо. Стару адресу можна спрямувати на новий сайт, щоб відвідувачі зі старих посилань потрапляли на новий сайт. <a href={`${root}yak-tse-pratsiuie/#yak-perenesty`}>Як перенести старий сайт</a></p>
 		</details>
 		<details class="faq-item">
-			<summary>А якщо ми захочемо піти?<span class="plus" aria-hidden="true">+</span></summary>
+			<summary>Чи доведеться батькам платити?<span class="plus" aria-hidden="true">+</span></summary>
+			<p>Ні. Договір укладає заклад, і рахунки ми виставляємо закладу. Грошей у батьків чи працівників ми ніколи не просимо.</p>
+		</details>
+		<details class="faq-item">
+			<summary>Чий це сервіс і де дані?<span class="plus" aria-hidden="true">+</span></summary>
+			<p>Tabula роблять учителі з досвідом програмування. Створена вона в українському ліцеї. Сайт і резервні копії розміщені на серверах у ЄС. Російських сервісів ми не використовуємо. <a href={`${root}bezpeka-i-dani/`}>Безпека й дані</a></p>
+		</details>
+		<details class="faq-item">
+			<summary>Що буде після {formatDateLongYear(offer.pilotUntil)} і як платити з бюджету?<span class="plus" aria-hidden="true">+</span></summary>
+			<p>З {formatDateLongYear(paidFrom)} сайт коштує {formatUah(offer.priceYearUah)} на рік, за договором. Керівник закладу підписує заяву на одну сторінку, далі щокварталу надходять акт і рахунок. Поки платіж іде через казначейство, сайт працює як завжди. Продовжувати не обовʼязково: пілот ні до чого не зобовʼязує. <a href={`${root}dlia-bukhhalterii/`}>Для бухгалтерії</a></p>
+		</details>
+		<details class="faq-item">
+			<summary>Що буде, якщо ми захочемо піти?<span class="plus" aria-hidden="true">+</span></summary>
 			<p>{exitText}</p>
 		</details>
-		{
-			offer.assistantStatus !== 'on' && (
-				<details class="faq-item">
-					<summary>Коли запрацює ШІ-помічник?<span class="plus" aria-hidden="true">+</span></summary>
-					<p>Коли ми переконаємося, що його чернетки справді допомагають. Дати не обіцяємо: спершу перевірка. Сайт працює і без помічника.</p>
-				</details>
-			)
-		}
 		<details class="faq-item">
-			<summary>Що бачить ШІ-помічник?<span class="plus" aria-hidden="true">+</span></summary>
+			<summary>Хто допоможе, якщо сайт не працює?<span class="plus" aria-hidden="true">+</span></summary>
+			<p>Ми. Напишіть на <a href={`mailto:${offer.supportEmail}?subject=${encodeURIComponent(offer.urgentSubject)}`}>{offer.supportEmail}</a> із темою «{offer.urgentSubject}»: у робочі дні зазвичай відповідаємо того самого дня.</p>
+		</details>
+		<details class="faq-item">
+			<summary>{offer.assistantStatus !== 'on' ? 'Коли запрацює ШІ-помічник і що він бачить?' : 'Що бачить ШІ-помічник?'}<span class="plus" aria-hidden="true">+</span></summary>
+			{
+				offer.assistantStatus !== 'on' && (
+					<p>Коли ми переконаємося, що його чернетки справді допомагають. Дати не обіцяємо: спершу перевірка. Сайт працює і без помічника.</p>
+				)
+			}
 			<p>
-				Лише те, що ви йому даєте для чернетки. Дані учнів ми йому не передаємо. Запит іде через наш сервер у ЄС до постачальника мовної моделі, який може обробляти його й поза ЄС; ми зберігаємо лише час запиту, дію й обсяг, а не його текст. Пропозиція помічника лежить у базі вашого сайту до {offer.assistantProposalDays}&#160;днів, поки ви її переглянете.
+				Помічник бачить лише те, що ви йому даєте для чернетки. Дані учнів ми йому не передаємо. Запит іде через наш сервер у ЄС до постачальника мовної моделі, який може обробляти його й поза ЄС. Ми зберігаємо лише час запиту, дію й обсяг, а не текст. Пропозиція помічника зберігається в базі вашого сайту до {offer.assistantProposalDays}&#160;днів, доки ви її не переглянете.
 				{dataGuide && <> <a href={`${root}editor/pomichnyk-i-dani/`}>Помічник і ваші дані</a></>}
 			</p>
 		</details>
-		<details class="faq-item">
-			<summary>Де зберігаються дані?<span class="plus" aria-hidden="true">+</span></summary>
-			<p>Сайт і резервні копії — на серверах у ЄС. Жодних російських сервісів. <a href={`${root}bezpeka-i-dani/`}>Безпека й дані</a></p>
-		</details>
+		<p id="contact" class="anchor faq__contact">
+			Більше відповідей — на сторінках <a href={`${root}dlia-dyrektora/`}>«Для директора»</a> і <a href={`${root}dlia-bukhhalterii/`}>«Для бухгалтерії»</a>. Якщо відповіді немає й там, напишіть на <a href={`mailto:${offer.supportEmail}`}>{offer.supportEmail}</a>: зазвичай відповідаємо {withinWorkingDays(offer.supportReplyDays)}. Телефонної лінії немає, тому в листі вкажіть адресу сайту й опишіть, що сталося.
+		</p>
 	</div>
 </section>

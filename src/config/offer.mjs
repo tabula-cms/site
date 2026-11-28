@@ -224,7 +224,7 @@ export const footerLine = `${authorsLine} Ми хотіли, щоб сайт з�
 
 // «Механізм виходу» of the same spec: the exit text of the home FAQ, verbatim but for the numbers (exitClosedDays,
 // copiesGoneDays) and the copies sentence, which owner decision K1 (2026-11-12) changed.
-export const exitText = `Документи, фото й новини заберете архівом — він відкривається в будь-якому браузері, а вміст можна перенести в будь-який сайт. Сайт працює до кінця оплаченого періоду, потім ми його закриваємо й через ${offer.exitClosedDays} днів видаляємо разом із копіями на нашому сервері. Зашифровані копії в нашому сховищі копій зникнуть самі — не пізніше ніж через ${offer.copiesGoneDays} днів після видалення. Адреса на tabula.org.ua зникає разом із сайтом; власний домен лишається вашим.`;
+export const exitText = `Документи, фото й новини заберете архівом. Він відкривається в будь-якому браузері, а вміст можна перенести на будь-який сайт. Сайт працює до кінця оплаченого періоду, потім ми його закриваємо й через ${offer.exitClosedDays} днів видаляємо разом із копіями на нашому сервері. Зашифровані копії в нашому сховищі копій зникнуть самі — не пізніше ніж через ${offer.copiesGoneDays} днів після видалення. Адреса на tabula.org.ua зникає разом із сайтом, а власний домен лишається вашим.`;
 
 // Decision 17: what the institution gets, said once and the same everywhere (the home page and
 // «Ціна й оплата» render this list). The titles repeat the control plane's `plans.includes`
@@ -273,7 +273,19 @@ export const includes = Object.freeze([
 	{
 		icon: 'open-book',
 		title: 'Архів документів, фото й новин, якщо вирішите піти',
-		text: 'Архів відкривається в будь-якому браузері, а вміст можна перенести в будь-який сайт.',
+		text: 'Архів відкривається в будь-якому браузері, а вміст можна перенести на будь-який сайт.',
+	},
+	// Owner, 2026-11-28: the server and the start of the site are part of the price, said in so many words. Not yet in
+	// the control plane's `plans.includes`: add them there too when that list is next changed.
+	{
+		icon: 'database',
+		title: 'Сервер, на якому працює сайт',
+		text: 'Окремо за хостинг платити не треба: сервер наш, і стежимо за ним ми.',
+	},
+	{
+		icon: 'comment',
+		title: 'Налаштування або перенесення сайту без доплат',
+		text: 'Налаштуємо сайт разом із вами під час онлайн-розмови або перенесемо весь старий сайт.',
 	},
 ]);
 
@@ -335,12 +347,108 @@ export function formatUah(n) {
 // (test/offer.test.mjs checks every index is valid and the list is not empty). `assistant: true` marks the line about
 // the assistant: the component shows its status («Випробовуємо») while `assistantStatus` is not 'on', so the line
 // cannot promise today what is not on yet (the same flag as on `priceIncludes`).
+// Owner, 2026-11-28: the card starts with the server and ends with the help, so the reader sees that the server,
+// the address, the site and the help are one price; no price of a server elsewhere is quoted (owner's choice).
 export const includesShort = Object.freeze([
+	{ text: 'Сервер у ЄС, оновлення й щоденні копії', coveredBy: [9, 4, 3] },
+	{ text: 'Адреса на tabula.org.ua або ваш домен', coveredBy: [0] },
 	{ text: 'Сайт, панель і всі вісім шаблонів', coveredBy: [1, 2] },
 	{ text: 'ШІ-помічник у межах ліміту', coveredBy: [6], assistant: true },
-	{ text: 'Адреса на tabula.org.ua або власний домен', coveredBy: [0] },
-	{ text: 'Щоденні резервні копії на серверах у ЄС', coveredBy: [3] },
 	{ text: `Відповідь на листи — зазвичай ${withinWorkingDays(offer.supportReplyDays)}`, coveredBy: [5] },
+]);
+
+// Owner, 2026-11-28, after the research of the same day: «Знайомо?» under the hero's laptop — six situations in the
+// words a head or the site keeper would use, each with what Tabula does, as a link to its section of the home. Only pains
+// with evidence (ДСЯО's 2020 check of Article 30 information, the ombudsman on teachers' extra duties, Держпродспоживслужба
+// telling parents to compare the meal with the menu, the heads' survey on paperwork) and only answers the guide confirms
+// (tabula docs/editor: dokumenty.md «Пункт закону», prozorist.md, README.md «Панель на телефоні», kharchuvannia-foto.md,
+// kharchuvannia-stravy.md, pidpys-kep.md). Never: fines, «закон вимагає меню на сайті», «без доплати» for the keeper (a
+// 10 % supplement is due), uCoz (allowed only on two pages), a law word without its link (check-built).
+export const heroSituations = Object.freeze([
+	{
+		situation: 'Батьки звіряють із меню, що їла дитина',
+		answer: 'Фото порції з кухні, калорійність, Б/Ж/В і алергени — на сайті за хвилину.',
+		anchor: 'meals',
+	},
+	{
+		situation: 'Сайт веде вчитель на додачу до уроків',
+		answer: 'Новини, меню й фото публікуєте з телефона, навіть на перерві.',
+		anchor: 'panel',
+	},
+	{
+		situation: 'Старий сайт — архів із фото пʼятирічної давнини',
+		answer: 'Перенесемо з нього все без доплат.',
+		anchor: 'yak-pochaty',
+	},
+	{
+		situation: 'На сайті бракує половини переліку за статтею 30',
+		answer: 'Розділи вже створені, а панель показує, чого бракує.',
+		anchor: 'law',
+	},
+	{
+		situation: 'Документ треба оприлюднити з підписом',
+		answer: 'Відвідувач бачить, хто підписав документ і коли.',
+		anchor: 'docs',
+	},
+	{
+		situation: 'За сайт однаково відповідаю я',
+		answer: 'За зміст — так. Сервер, оновлення й копії — наша робота.',
+		anchor: 'perevirte',
+	},
+]);
+
+// Owner, 2026-11-28: «Для кого» under the strengths — the four kinds the panel knows (`DEMO_KINDS`, the first setup's
+// «Вид закладу»), in the words of the site.
+export const heroKinds = Object.freeze(['Школи, гімназії й ліцеї', 'Садочки', 'Фахові коледжі', 'Заклади професійної освіти']);
+
+// Owner, 2026-11-28: the block «Без доплат» of the home's price card, each line with `formatUah(0)` on the right: what
+// people expect to pay for on top and do not. `coveredBy` as in includesShort.
+export const freeStart = Object.freeze([
+	{ text: 'Створення сайту', coveredBy: [0, 1] },
+	{ text: 'Налаштування разом із вами', coveredBy: [10] },
+	{ text: 'Перенесення старого сайту', coveredBy: [10] },
+]);
+
+// Owner, 2026-11-28: who sets the site up. `short` is the one line the home shows (the owner: less text on the home);
+// «Як це працює» shows `text`. The home's «Хто налаштує сайт» (`Ways.astro`, `#yak-pochaty`) and «Як це працює»
+// (`#yak-pochaty`) render this list. The first two cost nothing extra; the migration takes the whole old site, from any
+// system, children's photos only with the parents' consent. Written plainly on purpose (the owner does not want the
+// site to read as generated): no slogans, and the three items are not built to one pattern. «самостійн…» is a
+// closed-service word (check-built), so the third item says «самі».
+export const startWays = Object.freeze([
+	{
+		id: 'razom',
+		short: 'Під час онлайн-розмови налаштуємо сайт під ваш заклад. Наприкінці розмови він уже працює.',
+		title: 'Налаштуємо разом із вами',
+		note: 'Без доплат',
+		free: true,
+		text: [
+			'Домовляємося про онлайн-розмову. Ви розповідаєте про заклад: що має бути на сайті, хто його вестиме, які логотип і кольори. Ми одразу все налаштовуємо, і ви це бачите.',
+			'Наприкінці розмови сайт уже працює. Лишається додати новини й документи.',
+		],
+	},
+	{
+		id: 'perenesemo',
+		short: 'Від вас потрібна лише адреса старого сайту. Фото дітей переносимо тільки зі згодою батьків.',
+		title: 'Перенесемо старий сайт',
+		note: 'Без доплат',
+		free: true,
+		text: [
+			'Від вас потрібна лише адреса старого сайту. Сторінки, документи, новини й фото переносимо ми. На чому зроблений старий сайт, не має значення.',
+			'Поки триває перенесення, старий сайт працює як завжди. Фото дітей переносимо лише тоді, коли на них є згода батьків.',
+		],
+	},
+	{
+		id: 'sami',
+		short: 'Після першого входу панель сама запитає назву, логотип і вигляд. Допоможе посібник.',
+		title: 'Налаштуєте самі',
+		note: 'Близько 10 хвилин',
+		free: false,
+		text: [
+			'Після першого входу панель сама запитає вид закладу, назву, логотип і вигляд сайту. Далі можна одразу додавати зміст.',
+			`Якщо щось не вийде, допоможе посібник, а на листи ми зазвичай відповідаємо ${withinWorkingDays(offer.supportReplyDays)}.`,
+		],
+	},
 ]);
 
 // Story 82, decision 30: the kinds of institution the demo knows (tabula's `--seed` names) and the form's labels.
@@ -484,6 +592,7 @@ export const documents = Object.freeze([
 // Spec 83 §8, «Що входить у ціну» on «Ціна й оплата». `assistant: true` marks the line that carries the
 // «Ще не ввімкнено» badge while `assistantStatus` is 'testing'.
 export const priceIncludes = Object.freeze([
+	{ text: 'Сервер, на якому працює сайт: окремо за хостинг платити не треба' },
 	{ text: 'Сайт за адресою ваш-заклад.tabula.org.ua або на власному домені закладу' },
 	{ text: 'Усі вісім шаблонів і готові розділи за статтею 30 Закону України «Про освіту»' },
 	{ text: 'Панель керування сайтом українською' },
@@ -492,6 +601,7 @@ export const priceIncludes = Object.freeze([
 	{ text: 'Допомога електронною поштою' },
 	{ text: 'Сайт без реклами' },
 	{ text: 'Помічник зі штучним інтелектом у межах місячного ліміту', assistant: true },
+	{ text: 'Налаштування сайту разом із вами під час онлайн-розмови або перенесення всього старого сайту' },
 ]);
 
 // Spec 83 §8, «Що буде, якщо вирішите відмовитися» (`#vykhid` of «Ціна й оплата»): the exit, step by step.
@@ -519,9 +629,9 @@ export const responsibilities = Object.freeze({
 		{ text: 'Розміщуємо сайт на своїх серверах і стежимо, щоб він працював.' },
 		{ text: 'Щодня робимо зашифровані резервні копії.' },
 		{ text: 'Оновлюємо систему й сертифікат захищеного зʼєднання (HTTPS).' },
-		{ text: 'Допомагаємо перенести старий сайт.' },
+		{ text: 'Безкоштовно налаштовуємо сайт разом із закладом або переносимо весь старий сайт.' },
 		{ text: `На листи з темою «${offer.urgentSubject}» відповідаємо того самого робочого дня, на інші — протягом ${offer.supportReplyDays} робочих днів.` },
-		{ text: 'Надсилаємо договір, акти й рахунки на оплату тим способом, який зручний закладу.' },
+		{ text: 'Надсилаємо договір, акти й рахунки на оплату так, як зручно закладу.' },
 	]),
 	school: Object.freeze([
 		{ text: 'Призначає працівника, який веде сайт.' },

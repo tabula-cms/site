@@ -225,10 +225,10 @@ export function isProductPage(html) {
  * the «Меню» panel (CONTACT_LINK), not in the desktop row.
  */
 export const PRODUCT_LINKS = [
-	['ШІ-помічник', 'assistant'],
 	['Харчування', 'meals'],
-	['Документи', 'docs'],
 	['Шаблони', 'look'],
+	['ШІ-помічник', 'assistant'],
+	['Документи', 'docs'],
 	['Ціна', 'price'],
 	['Запитання', 'faq'],
 ];
@@ -716,7 +716,7 @@ export function checkBuiltCss(cssText) {
 	return problems;
 }
 
-/** The home's «З чого почати» (id `start`): the four entries, each a link to its page. */
+/** The home's «Докладніше за ролями» (id `start`; «З чого почати» until 2026-11-28): the four entries, each a link to its page. */
 export function checkHomeRoles(html) {
 	const section = sectionById(html, 'start');
 	if (section === null) return ['no <section id="start"> («З чого почати»)'];
@@ -724,13 +724,11 @@ export function checkHomeRoles(html) {
 	const cardHtml = [...section.matchAll(/<a\b[^>]*\broles__card\b[^>]*>[\s\S]*?<\/a>/gi)].map((m) => m[0]);
 	const got = cardHtml.flatMap((c) => anchorsOf(c)).map((a) => ({ ...a, text: a.text.replace(/\s*→$/, '').replace(/Читати$/, '').trim() }));
 	const problems = [];
-	if (got.length !== want.length) problems.push(`«З чого почати» has ${got.length} links, expected ${want.length}`);
+	if (got.length !== want.length) problems.push(`«Докладніше за ролями» has ${got.length} links, expected ${want.length}`);
 	want.forEach(([text, slug], i) => {
-		if (!got[i] || !got[i].text.startsWith(text) || !pointsAtPage(got[i].href, slug)) problems.push(`«З чого почати»: card ${i + 1} is not «${text}» -> ${slug}/`);
+		if (!got[i] || !got[i].text.startsWith(text) || !pointsAtPage(got[i].href, slug)) problems.push(`«Докладніше за ролями»: entry ${i + 1} is not «${text}» -> ${slug}/`);
 	});
-	if (!/<h2\b[^>]*>З чого почати<\/h2>/.test(section)) problems.push('«З чого почати» has no such H2');
-	// The short way to the templates (issue #71): a link to the templates section, not one of the four cards.
-	if (!anchorsOf(section).some((a) => a.text.startsWith('Переглянути шаблони') && /(^|\/)#look$/.test(a.href))) problems.push('«З чого почати» has no «Переглянути шаблони →» link to #look');
+	if (!/<h2\b[^>]*>Докладніше за ролями<\/h2>/.test(section)) problems.push('«Докладніше за ролями» has no such H2');
 	return problems;
 }
 

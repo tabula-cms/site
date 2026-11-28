@@ -1,9 +1,14 @@
 ---
-// Section 7: Чому Tabula, а не звичні варіанти. Six rows: category, the usual way, ours. No crosses or ticks
+// Section 7: Чому Tabula, а не звичні варіанти. Seven rows (the server row first: owner, 2026-11-28): category, the usual way, ours. No crosses or ticks
 // («Аркуш», issue #76). «Зазвичай:» / «У Tabula:» are visually hidden for screen readers and shown as small labels below 700 px.
 import { offer, withinWorkingDays, formatUah } from '../../../config/offer.mjs';
 
 const rows = [
+	{
+		who: 'Оренда сервера (хостинг)',
+		usual: 'Платите за сервер, а сайт, налаштування й допомогу шукаєте окремо',
+		ours: `Сервер, адреса, сайт і допомога входять у ${formatUah(offer.priceYearUah)} на рік`,
+	},
 	{
 		who: 'Безкоштовна платформа від електронного журналу',
 		usual: 'Типовий дизайн і мало налаштувань',
@@ -12,7 +17,7 @@ const rows = [
 	{
 		who: 'Мережа шкільних сайтів',
 		usual: 'Окрема плата за створення сайту',
-		ours: `${formatUah(0)} за створення, ${formatUah(offer.priceYearUah)} на рік — ціну видно одразу`,
+		ours: `${formatUah(0)} за створення, ${formatUah(offer.priceYearUah)} на рік. Ціну видно одразу`,
 	},
 	{
 		who: 'Вебстудія',
@@ -21,25 +26,18 @@ const rows = [
 	},
 	{
 		who: 'Конструктор сайтів',
-		usual: 'Реклама, а розділи доводиться створювати самим',
+		usual: 'Є реклама, а розділи доводиться створювати самим',
 		ours: 'Без реклами. Розділи за статтею 30 уже готові',
-	},
-	{
-		who: 'Будь-який варіант',
-		usual: 'Як забрати свій сайт, ніде не написано',
-		ours: 'Документи, фото й новини віддаємо архівом — вставите в будь-який сайт',
-	},
-	{
-		who: 'Будь-який варіант',
-		usual: 'Строки відповіді не публікують',
-		ours: `Зазвичай відповідаємо ${withinWorkingDays(offer.supportReplyDays)}`,
 	},
 ];
 ---
 
 <section id="why">
 	<div class="wrap why__inner">
-		<h2 class="reveal h2">Чому Tabula, а не звичні варіанти</h2>
+		<div class="reveal section-head">
+			<h2 class="h2">Порівняння зі звичними варіантами</h2>
+			<p class="lead">Сайт заклад може отримати й інакше. Ось чим відрізняються умови.</p>
+		</div>
 		<div class="reveal why__table">
 			{
 				rows.map((row) => (

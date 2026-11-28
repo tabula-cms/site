@@ -10,20 +10,20 @@ import { shots } from '../shots';
 // editor's «Історія» keeps the last 50 versions (docs/editor/novyny.md), not every one.
 const steps = [
 	{
-		title: 'Що зробити сьогодні',
-		text: 'Відкрили панель — і бачите наступні кроки. Нічого не треба тримати в голові.',
-		src: shots.adminOverview,
-		alt: 'Панель: екран «Огляд» — «Радимо почати з цього» і важливі нагадування',
-	},
-	{
 		title: 'Пишете, як у Word',
-		text: 'Текст, фото й таблиці. Біля полів — підказки, а попередні версії зберігаються.',
+		text: 'Текст, фото й таблиці. Біля полів є підказки, а попередні версії зберігаються.',
 		src: shots.adminNewsEditor,
 		alt: 'Панель: редактор новини з кнопками «Фото» і «Таблиця» над текстом',
 	},
 	{
+		title: 'Що зробити сьогодні',
+		text: 'Відкриваєте панель і бачите наступні кроки. Нічого не треба тримати в голові.',
+		src: shots.adminOverview,
+		alt: 'Панель: екран «Огляд» — «Радимо почати з цього» й важливі нагадування',
+	},
+	{
 		title: 'Сторінки — як у меню сайту',
-		text: 'Сторінки стоять так, як у меню. До кожної додаєте текст, документи, фото й людей.',
+		text: 'Сторінки розміщені так само, як у меню сайту. До кожної додаєте текст, документи, фото й людей.',
 		src: shots.adminPages,
 		alt: 'Панель: екран «Сторінки» зі списком сторінок сайту',
 	},
@@ -50,7 +50,10 @@ const steps = [
 
 <section id="panel" class="anchor">
 	<div class="wrap showcase showcase--wide tabs tabs--showcase" data-tabs>
-		<h2 class="h2 reveal showcase__head">Панель, з якою впорається кожен</h2>
+		<div class="reveal showcase__head">
+			<h2 class="h2">Панель керування</h2>
+			<p class="lead">Уся робота із сайтом відбувається в панелі, яку відкривають у браузері. Ось її основні екрани.</p>
+		</div>
 		<div role="tablist" aria-label="Панель" aria-orientation="vertical" class="showcase__tabs reveal" hidden>
 			{
 				steps.map((step, i) => (
@@ -87,12 +90,5 @@ const steps = [
 		</div>
 	</div>
 	<div class="wrap panel__foot">
-		<ul class="panel__notes">
-			<li><b>«Огляд» підкаже,</b> що зробити сьогодні.</li>
-			<li><b>Ролі:</b> адміністратор, редактор і дописувач, чиї новини перевіряють.</li>
-			<li><b>Нічого не пропадає:</b> журнал змін і кошик.</li>
-			<li><b>Підказки</b> біля полів і довідка «Як зробити».</li>
-			<li><b>Переїзд</b> зі старого сайту на WordPress.</li>
-		</ul>
 	</div>
 </section>

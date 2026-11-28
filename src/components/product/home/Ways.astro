@@ -1,0 +1,60 @@
+---
+// «Як почати» (owner, 2026-11-28), right after the hero: the steps from the demo to a working site, as numbered steps
+// (the home's one pattern for a sequence, `.numbered`); the third step holds the three ways to set the site up
+// (`startWays` of offer.mjs, also on «Як це працює», `#yak-pochaty`). Without a public demo the first step is left out.
+// The two actions repeat after the steps (Plerdy's landing-page checklist: the CTA again after «how it works»).
+import { offer, startWays, formatDateLongYear, requestHref } from '../../../config/offer.mjs';
+
+const base = import.meta.env.BASE_URL;
+const root = base.endsWith('/') ? base : `${base}/`;
+const tryOpen = offer.demoOpen;
+const count = tryOpen ? 'чотири' : 'три';
+---
+
+<section id="yak-pochaty" class="anchor" aria-labelledby="ways-title">
+	<div class="wrap ways__inner">
+		<div class="reveal section-head">
+			<h2 class="h2" id="ways-title">Як почати</h2>
+			<p class="lead">Від першого знайомства до готового сайту — {count} кроки.</p>
+		</div>
+		<ol class="numbered reveal">
+			{
+				tryOpen && (
+					<li>
+						<h3 class="numbered__title">Спробуйте демо</h3>
+						<p>Потрібна лише електронна пошта для коду.</p>
+					</li>
+				)
+			}
+			<li>
+				<h3 class="numbered__title">Подайте заявку</h3>
+				<p>Ми перевіряємо її й одразу запускаємо ваш сайт.</p>
+			</li>
+			<li>
+				<h3 class="numbered__title">Оберіть, хто налаштує сайт</h3>
+				<div class="numbered__ways">
+					{
+						startWays.map((way) => (
+							<div class="numbered__way">
+								<p class="numbered__way-title">
+									{way.title}
+									<span class="numbered__way-note">{way.note.toLowerCase()}</span>
+								</p>
+								<p>{way.short}</p>
+							</div>
+						))
+					}
+				</div>
+			</li>
+			<li>
+				<h3 class="numbered__title">Працюйте безкоштовно до {formatDateLongYear(offer.pilotUntil)}</h3>
+				<p>Щоб працювати далі, керівник підписує заяву на одну сторінку.</p>
+			</li>
+		</ol>
+		<div class="ways__actions">
+			{tryOpen && <a class="btn btn-main btn-lg" href={`${root}sprobuvaty/`}>Спробувати демо</a>}
+			<a class={tryOpen ? 'btn btn-line btn-lg' : 'btn btn-main btn-lg'} href={requestHref(root, true)}>Подати заявку</a>
+			<a class="ways__more" href={`${root}yak-tse-pratsiuie/#yak-pochaty`}>Докладно про запуск сайту</a>
+		</div>
+	</div>
+</section>

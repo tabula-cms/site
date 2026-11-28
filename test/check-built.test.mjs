@@ -268,14 +268,14 @@ test('checkHeroButtons: demo open — «Спробувати демо» primary 
 
 function rolesSection() {
 	const cards = FOR_LINKS.map(([text, slug]) => `<a class="roles__card" href="/site/${slug}/"><h3 class="roles__title">${text}</h3><p class="roles__text">x</p></a>`).join('');
-	return `<section id="start"><h2 class="h2" id="start-title">З чого почати</h2>${cards}<p class="roles__templates"><a href="#look">Переглянути шаблони <span aria-hidden="true">→</span></a></p></section>`;
+	return `<section id="start"><h2 class="h2" id="start-title">Докладніше за ролями</h2>${cards}</section>`;
 }
 
 test('checkHomeRoles: four cards in order, the H2', () => {
 	assert.deepEqual(checkHomeRoles(rolesSection()), []);
 	assert.ok(checkHomeRoles(rolesSection().replace('/site/dlia-bukhhalterii/', '/site/pidtrymka/')).length > 0);
 	assert.ok(checkHomeRoles('<section id="kinds"></section>').length > 0);
-	assert.ok(checkHomeRoles(rolesSection().replace('#look', '#price')).some((p) => p.includes('Переглянути шаблони')));
+	assert.ok(checkHomeRoles(rolesSection().replace('Докладніше за ролями', 'З чого почати')).some((p) => p.includes('H2')));
 });
 
 test('checkAssistantMore: three H3, three steps; the link to the guide is optional', () => {

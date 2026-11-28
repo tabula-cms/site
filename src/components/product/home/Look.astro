@@ -50,14 +50,14 @@ const templates = [
 		name: 'Афіша',
 		laptop: shots.tplAfisha,
 		phone: shots.phoneAfisha,
-		note: 'Фото школи на всю ширину й назва на яскравій плашці — кожен розділ головної окремою смугою.',
+		note: 'Фото закладу на всю ширину й назва на яскравій плашці. Кожен розділ головної сторінки — окрема смуга.',
 	},
 	{
 		id: 'portal',
 		name: 'Портал',
 		laptop: shots.tplPortal,
 		phone: shots.phonePortal,
-		note: 'Пошук завжди на виду, а розділи — табличками-вказівниками. Для закладів, де багато сторінок.',
+		note: 'Пошук завжди на видноті, а розділи схожі на таблички-вказівники. Для закладів, на сайті яких багато сторінок.',
 	},
 	{
 		id: 'zoshyt',
@@ -73,10 +73,10 @@ const templates = [
 	<div class="wrap look__inner">
 		<div class="reveal look__head">
 			<div>
-				<h2 class="h2">Такий вигляд матиме ваш сайт</h2>
-				<p class="lead">Вісім шаблонів. Вигляд змінюєте будь-коли — зміст залишається.</p>
+				<h2 class="h2">Шаблони</h2>
+				<p class="lead">Такий вигляд матиме ваш сайт. Шаблонів вісім, і змінити його можна будь-коли: зміст залишиться.</p>
 			</div>
-			<a class="btn btn-line btn-md" href={demoHref(root)}>{exampleIsSeparate() ? 'Відкрити приклад сайту' : 'Спробувати демо'}</a>
+			<a class="look__link" href={demoHref(root)}>{exampleIsSeparate() ? 'Відкрити приклад сайту' : 'Спробувати демо'}</a>
 		</div>
 
 		<div class="tabs tabs--look" data-tabs>

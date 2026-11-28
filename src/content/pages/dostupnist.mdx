@@ -5,11 +5,11 @@ description: Як ми перевіряємо доступність сайту 
 
 import { offer, formatDate } from '../../config/offer.mjs';
 
-Станом на {formatDate(offer.asOf)}. Це опис того, що ми робимо. Це не юридична заява.
+Станом на {formatDate(offer.asOf)}. Тут описано, що ми робимо. Це не юридична заява.
 
 ## Що ми перевіряємо
 
-Сайт і панель перевіряємо на WCAG 2.2 AA. Для закладів, підпорядкованих міністерствам, ДСТУ EN 301 549:2022 обовʼязковий (постанова КМУ № 757), для комунальних — рекомендований. Джерело: [kmu.gov.ua](https://www.kmu.gov.ua/npas/deiaki-pytannia-dostupnosti-informatsiino-komunikatsiinykh-system-ta-dokumentiv-v-elektronnii-formi-i210723-757).
+Сайт і панель перевіряємо за настановами WCAG 2.2 рівня AA. Для закладів, підпорядкованих міністерствам, стандарт ДСТУ EN 301 549:2022 обовʼязковий (постанова КМУ № 757), для комунальних — рекомендований. Джерело: [kmu.gov.ua](https://www.kmu.gov.ua/npas/deiaki-pytannia-dostupnosti-informatsiino-komunikatsiinykh-system-ta-dokumentiv-v-elektronnii-formi-i210723-757).
 
 ## Як повідомити про проблему
 
@@ -17,6 +17,6 @@ import { offer, formatDate } from '../../config/offer.mjs';
 
 - адресу сторінки;
 - що не вдалося зробити;
-- чим ви користуєтеся: клавіатурою, читачем з екрана чи іншим засобом.
+- чим ви користуєтеся: клавіатурою, програмою зчитування з екрана чи іншим засобом.
 
 Зазвичай відповідаємо протягом {offer.supportReplyDays} робочих днів.

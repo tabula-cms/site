@@ -150,6 +150,13 @@
 	text-decoration: none;
 	color: var(--ink);
 }
+/* Every link of the header's row is at least 24 px tall (WCAG 2.2 target size), so axe's target-size rule holds
+ * whatever lies near it — a 20 px line box relied on spacing, which CI once found short beside the scrolled page. */
+.nav-links > a {
+	display: inline-flex;
+	align-items: center;
+	min-height: 24px;
+}
 [data-product-page] .nav-links a:hover,
 [data-product-page] .nav-menu__panel a:hover {
 	color: var(--accent);
