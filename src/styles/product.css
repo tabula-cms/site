@@ -3162,3 +3162,33 @@ main[data-home] > section:not(.hero):not(#request) > :last-child {
 		font-size: 14px;
 	}
 }
+/* «Від авторів» (owner, 2026-11-28): a letter in a reading column, a little larger than body text, signed by hand. */
+.authors__letter {
+	max-width: 720px;
+}
+.authors__letter .h2 {
+	margin-bottom: 24px;
+}
+.authors__letter p {
+	margin: 0 0 14px;
+	font-size: 19px;
+	line-height: 1.6;
+	color: var(--ink);
+}
+.authors__letter a {
+	font-weight: 600;
+	color: var(--accent);
+	text-underline-offset: 4px;
+}
+.authors__letter .authors__sign {
+	margin: 22px 0 0;
+	font-family: 'Caveat', cursive;
+	font-size: 34px;
+	line-height: 1.1;
+	color: var(--accent);
+}
+@media (max-width: 480px) {
+	.authors__letter p {
+		font-size: 17px;
+	}
+}
