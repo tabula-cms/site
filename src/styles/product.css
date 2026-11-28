@@ -3192,3 +3192,15 @@ main[data-home] > section:not(.hero):not(#request) > :last-child {
 		font-size: 17px;
 	}
 }
+/* Phones: real slack above the fold (2026-11-29). The hero's phone picture must start inside 390×844 (npm run budget)
+ * also where the text renders a little wider than on the author's Mac (CI's Linux Chromium put it below the fold at
+ * 17 px of slack). Less top space, a smaller gap between the text and the pictures. */
+@media (max-width: 480px) {
+	.hero__inner {
+		padding-top: 44px;
+		gap: 28px;
+	}
+	.hero__text .chip {
+		margin-bottom: 16px;
+	}
+}
