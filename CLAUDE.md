@@ -442,7 +442,7 @@ happens in each workflow, not in the composite action. Both checkouts pass
   spelling, the chip while `assistantStatus` is `testing`, a law word only with a link to `zakon-i-sait-shkoly/`); on every built page
   every `<img>` has `alt` and nothing refers to Google Fonts; the demo address (`127.0.0.1`, `localhost`) is kept out of every page
   except tabula's imported docs (they may say `localhost` in a command). `npm run a11y` also opens each tab of the tablists on the
-  home (reduced motion); `npm run budget` fails above 600 KB on first load at 390 px, on a non-lazy image below the first viewport, or
+  home (reduced motion); `npm run budget` (it measures with reduced motion, so the images are where they rest: on a slow CI runner the hero's load animation once put the phone below the fold) fails above 600 KB on first load at 390 px, on a non-lazy image below the first viewport, or
   without a matching preload of the LCP image (CI runs it after a11y).
 - «Спробувати» (story 82, S1b): `src/pages/sprobuvaty.astro` at `/sprobuvaty/`, a reading page (`ProductPage.astro`, which now forwards a
   `head` slot) outside the `pages` collection. The form posts urlencoded (no preflight, no credentials) to `{cpUrl}/v1/demo/signin`

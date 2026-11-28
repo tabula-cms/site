@@ -23,7 +23,10 @@ async function main() {
 	const browser = await chromium.launch();
 	const problems = [];
 	try {
-		const context = await browser.newContext({ viewport: VIEWPORT, deviceScaleFactor: 1 });
+		// Reduced motion: the images are measured where they rest. With motion allowed the hero's devices settle by time on
+		// load (up to 34 px of transform for 0.6 s), and on a slow CI runner the measurement fell inside that animation
+		// and put the hero's phone below the fold (2026-11-28). Loading, bytes and the preload do not depend on motion.
+		const context = await browser.newContext({ viewport: VIEWPORT, deviceScaleFactor: 1, reducedMotion: 'reduce' });
 		const page = await context.newPage();
 		// Transferred bytes: the body size of every response (the local server sends no compression, so
 		// this is an upper bound of what a compressing host sends).
