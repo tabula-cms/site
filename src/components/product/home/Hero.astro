@@ -1,9 +1,14 @@
 ---
 // Section 1: the hero. The laptop is the page's LCP image: eager, fetchpriority high, and
 // preloaded in the <head> by src/pages/index.astro with the same widths/sizes.
+// Owner, 2026-11-28: the first screen must make a school choose us at a glance, in this order: why «без рутини» (a request,
+// and after the check a ready site with its address on our server; set it up yourself or with us, the old site moved at
+// no extra charge), the two big buttons, the price right under them; then, below the laptop, the strengths
+// («Знайомо?», `heroSituations` of offer.mjs: the research of 2026-11-28) and «Для кого» (`DEMO_KINDS`' four kinds, in the words of the site). On phones the text
+// above the laptop must stay short enough that the laptop starts on the first screen at 390×844 (npm run budget).
 import Shot from '../Shot.astro';
 import { shots, HERO } from '../shots';
-import { offer, formatDateLongYear, demoHref, exampleIsSeparate, requestHref } from '../../../config/offer.mjs';
+import { offer, formatDateLongYear, formatUah, nextDay, yearOf, demoHref, exampleIsSeparate, requestHref, heroSituations, heroKinds } from '../../../config/offer.mjs';
 
 const base = import.meta.env.BASE_URL;
 const root = base.endsWith('/') ? base : `${base}/`;
@@ -13,40 +18,35 @@ const exampleHref = demoHref(root);
 // the example site a quiet link under them, shown only when it is a site of its own (exampleIsSeparate: a read-only
 // demo site); until the demo is public it is linked from nowhere.
 const tryOpen = offer.demoOpen;
+// The link of each row of «Знайомі ситуації»: the name of the home's section it leads to.
+const SECTION_NAMES = {
+	law: 'Розділи за статтею 30',
+	panel: 'Панель керування',
+	meals: 'Харчування',
+	docs: 'Документи з КЕП',
+	'yak-pochaty': 'Як почати',
+	perevirte: 'Що можна перевірити',
+};
 const example = exampleIsSeparate();
-// Until the assistant is on for schools the hero names what already works, not what is being tested.
-const assistantOn = offer.assistantStatus === 'on';
 ---
 
 <section id="top" class="hero">
 	<div class="wrap hero__inner">
 		<div class="hero__text">
-			<div class="hero__top">
-				<p class="chip">Безкоштовно до {formatDateLongYear(offer.pilotUntil)}</p>
-				<a class="hero__terms" href="#price">Умови й ціна <span aria-hidden="true">→</span></a>
-			</div>
-			<h1 class="hero__title">Сайт <span class="nw">закладу освіти</span> <span class="nw">без рутини</span></h1>
+			<p class="chip">Безкоштовно до {formatDateLongYear(offer.pilotUntil)}</p>
+			<h1 class="hero__title">Готовий сайт для <span class="nw">школи, садочка</span> <span class="nw">чи коледжу</span></h1>
 			<p class="hero__sub">
-				{
-					assistantOn
-						? 'ШІ-помічник готує новини, меню й документи. Ви лише перевіряєте й публікуєте.'
-						: 'Готові розділи за законом, меню дня з телефона й документи з КЕП. Ви лише додаєте зміст.'
-				}
+				Ви подаєте заявку, ми перевіряємо її й одразу запускаємо сайт: з адресою, на нашому сервері, з усіма розділами.
 			</p>
-			<p class="hero__kinds">Для шкіл, садочків, коледжів і закладів професійної освіти.</p>
+			<p class="hero__bundle">
+				Налаштуєте мишкою самі або разом із нами. Старий сайт перенесемо без доплат.
+			</p>
 			{
 				tryOpen ? (
-					<>
-						<div class="hero__buttons">
-							<a class="btn btn-main btn-lg" href={`${root}sprobuvaty/`}>Спробувати демо</a>
-							<a class="btn btn-line btn-lg" href={requestHref(root, true)}>Подати заявку</a>
-						</div>
-						{example && (
-							<p class="hero__kinds hero__example">
-								<a href={exampleHref}>Подивитися приклад сайту</a>
-							</p>
-						)}
-					</>
+					<div class="hero__buttons">
+						<a class="btn btn-main btn-lg" href={`${root}sprobuvaty/`}>Спробувати демо</a>
+						<a class="btn btn-line btn-lg" href={requestHref(root, true)}>Подати заявку</a>
+					</div>
 				) : (
 					<div class="hero__buttons">
 						<a class="btn btn-main btn-lg" href={requestHref(root, true)}>Подати заявку</a>
@@ -54,7 +54,28 @@ const assistantOn = offer.assistantStatus === 'on';
 					</div>
 				)
 			}
+			<div class="hero__offer">
+				<p class="hero__price">
+					<span class="hero__sum">{formatUah(offer.priceYearUah)}</span>
+					<span class="hero__per">
+						<span class="hero__per-main">на&#160;рік з&#160;{yearOf(nextDay(offer.pilotUntil))}&#160;року</span>
+						<span>сервер, адреса й підтримка в ціні</span>
+					</span>
+				</p>
+				<p class="hero__safe">
+					Пілот ні до чого не зобовʼязує. Якщо вирішите піти, заберете архів сайту, а власний домен лишиться вашим.
+					<a class="hero__terms" href="#price">Умови й ціна <span aria-hidden="true">→</span></a>
+				</p>
+			</div>
+			{
+				tryOpen && example && (
+					<p class="hero__example">
+						<a href={exampleHref}>Подивитися приклад сайту</a>
+					</p>
+				)
+			}
 		</div>
+
 		<div class="hero__visual">
 			<div class="laptop">
 				<div class="laptop__screen">
@@ -78,6 +99,28 @@ const assistantOn = offer.assistantStatus === 'on';
 					eager
 				/>
 			</div>
+		</div>
+	</div>
+	<div class="wrap hero__more">
+		<p class="hero__label" id="znaiomo">Знайомі ситуації</p>
+		<div class="rows" role="list" aria-labelledby="znaiomo">
+			{
+				heroSituations.map((item) => (
+					<div class="rows__row" role="listitem">
+						<p class="rows__what">{item.situation}</p>
+						<p class="rows__text">{item.answer}</p>
+						<p class="rows__links">
+							<a href={`#${item.anchor}`}>{SECTION_NAMES[item.anchor]}</a>
+						</p>
+					</div>
+				))
+			}
+		</div>
+		<div class="hero__kinds">
+			<p class="hero__kinds-label">Для кого</p>
+			<ul>
+				{heroKinds.map((kind) => <li>{kind}</li>)}
+			</ul>
 		</div>
 	</div>
 </section>

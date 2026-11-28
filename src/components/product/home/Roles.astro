@@ -1,8 +1,7 @@
 ---
-// Section 2c (owner's request, 2026-11-14): «З чого почати», right after the hero. Four whole-card links to the
-// role pages and «Як це працює», so a visitor does not have to find them in the footer. Compact: four entries with a rule
-// above each (four in a row, 2×2 on tablets, one column on phones) and a staggered reveal. The sentences are
-// written from the pages they lead to (src/content/pages/*.mdx) — change them together.
+// «Докладніше за ролями» (owner, 2026-11-28: moved from right after the hero to just before the questions, after the design
+// review): the four pages as rows, each title a link. The sentences are written from the pages they lead to
+// (src/content/pages/*.mdx) — change them together.
 const base = import.meta.env.BASE_URL;
 const root = base.endsWith('/') ? base : `${base}/`;
 const roles = [
@@ -31,20 +30,21 @@ const roles = [
 
 <section id="start" class="anchor" aria-labelledby="start-title">
 	<div class="wrap roles__inner">
-		<div class="reveal roles__head">
-			<h2 class="h2" id="start-title">З чого почати</h2>
-			<p class="lead">Оберіть свою роль: там лише те, що потрібно саме вам.</p>
+		<div class="reveal section-head">
+			<h2 class="h2" id="start-title">Докладніше за ролями</h2>
+			<p class="lead">Для кожного, хто бере участь у запуску сайту, є окрема сторінка.</p>
 		</div>
-		<div class="roles__grid">
+		<div class="rows reveal" role="list">
 			{
 				roles.map((role) => (
-					<a class="roles__card" href={`${root}${role.slug}/`}>
-						<h3 class="roles__title">{role.title}</h3>
-						<p class="roles__text">{role.text}</p>
-					</a>
+					<div class="rows__row rows__row--two" role="listitem">
+						<p class="rows__what">
+							<a class="roles__card" href={`${root}${role.slug}/`}>{role.title}</a>
+						</p>
+						<p class="rows__text">{role.text}</p>
+					</div>
 				))
 			}
 		</div>
-		<p class="roles__templates"><a href="#look">Переглянути шаблони <span aria-hidden="true">→</span></a></p>
 	</div>
 </section>

@@ -1,5 +1,8 @@
 ---
-// The home of tabula.org.ua (story 80, slice S1): sections 1–13 of the spec in their order.
+// The home of tabula.org.ua. The order is the owner's of 2026-11-28 (research on how cautious heads decide, then a design
+// review): the first screen with «Знайомі ситуації», how to start, the product in the owner's priority (meals, templates,
+// the panel with the news editor first, the assistant, then documents with КЕП and Article 30), the comparison, the price and what can be checked, the role pages, the questions (with the contact
+// line), the request. One ask at the end: no NextStep row, no contact box, no band above the footer.
 import { getImage } from 'astro:assets';
 import Product from '../layouts/Product.astro';
 import Hero from '../components/product/home/Hero.astro';
@@ -12,10 +15,10 @@ import Why from '../components/product/home/Why.astro';
 import Look from '../components/product/home/Look.astro';
 import Panel from '../components/product/home/Panel.astro';
 import Price from '../components/product/home/Price.astro';
+import Ways from '../components/product/home/Ways.astro';
+import Verify from '../components/product/home/Verify.astro';
 import Faq from '../components/product/home/Faq.astro';
-import Contact from '../components/product/home/Contact.astro';
 import Request from '../components/product/home/Request.astro';
-import NextStep from '../components/product/home/NextStep.astro';
 import { shots, HERO } from '../components/product/shots';
 
 // The LCP image: the hero's laptop. Same widths, sizes and quality as Hero.astro's <img>, so the
@@ -29,9 +32,10 @@ const hero = await getImage({
 ---
 
 <Product
-	title="Tabula — сайт закладу освіти без рутини"
-	description="Tabula: сайти для закладів освіти з готовими розділами за статтею 30, зручною панеллю, меню з телефона й документами з КЕП. Безкоштовний пілот."
+	title="Tabula — готовий сайт для школи, садочка чи коледжу"
+	description="Tabula: сайт закладу освіти разом із сервером, адресою й допомогою за одну ціну. Готові розділи за статтею 30, меню з телефона й документи з КЕП. Безкоштовний пілот."
 	home
+	cta={false}
 >
 	<link
 		slot="head"
@@ -43,18 +47,18 @@ const hero = await getImage({
 		fetchpriority="high"
 	/>
 	<Hero />
-	<Roles />
-	<Assistant />
+	<Ways />
 	<Meals />
+	<Look />
+	<Panel />
+	<Assistant />
 	<Docs />
 	<Law />
 	<Why />
-	<NextStep text="Заявка займе кілька хвилин і ні до чого не зобовʼязує." moreText="Часті запитання" moreHref="#faq" />
-	<Look />
-	<Panel />
 	<Price />
+	<Verify />
+	<Roles />
 	<Faq />
-	<Contact />
 	<Request />
 	<script>
 		import '../scripts/tabs.js';

@@ -1,0 +1,71 @@
+---
+// «Що можна перевірити самим» (owner, 2026-11-28, after the research of the same day): without testimonials, trust comes from
+// what a head can check — the published contract and documents, where the site lives, how fast we answer, how to leave,
+// who makes Tabula, and the plain fact that the pilot has no reviews yet. Rows with hairlines: what, the sentence, the link.
+// Every sentence repeats what its page says; numbers come from offer.mjs.
+import { offer, withinWorkingDays } from '../../../config/offer.mjs';
+
+const base = import.meta.env.BASE_URL;
+const root = base.endsWith('/') ? base : `${base}/`;
+const rows = [
+	{
+		what: 'Договір і документи',
+		text: 'Договір, заява, акти й рахунок опубліковані на сайті.',
+		links: [
+			{ href: `${root}dohovir/`, text: 'Договір' },
+			{ href: `${root}dlia-bukhhalterii/`, text: 'Для бухгалтерії' },
+		],
+	},
+	{
+		what: 'Де працює сайт',
+		text: 'На серверах у ЄС, без російських сервісів.',
+		links: [{ href: `${root}bezpeka-i-dani/`, text: 'Безпека й дані' }],
+	},
+	{
+		what: 'Як швидко відповідаємо',
+		text: `Зазвичай ${withinWorkingDays(offer.supportReplyDays)}, на термінові листи — того самого робочого дня.`,
+		links: [{ href: `${root}pidtrymka/`, text: 'Підтримка' }],
+	},
+	{
+		what: 'Як піти, якщо сайт не підійде',
+		text: 'Віддаємо архів сайту, власний домен лишається вашим.',
+		links: [{ href: `${root}khostynh-i-tsina/#vykhid`, text: 'Умови виходу' }],
+	},
+	{
+		what: 'Хто робить Tabula',
+		text: 'Tabula роблять учителі з досвідом програмування. Створена вона в українському ліцеї.',
+		links: [{ href: `${root}pro-proiekt/`, text: 'Про проєкт' }],
+	},
+	{
+		what: 'Відгуки',
+		text: 'Триває пілот, тому відгуків ще немає. Найкраще спробувати самим.',
+		links: offer.demoOpen ? [{ href: `${root}sprobuvaty/`, text: 'Спробувати демо' }] : [],
+	},
+];
+---
+
+<section id="perevirte" class="anchor" aria-labelledby="verify-title">
+	<div class="wrap verify__inner">
+		<div class="reveal section-head">
+			<h2 class="h2" id="verify-title">Що можна перевірити до заявки</h2>
+			<p class="lead">Усе, що ми обіцяємо, записано в документах на сайті.</p>
+		</div>
+		<div class="reveal rows">
+			{
+				rows.map((row) => (
+					<div class="rows__row">
+						<p class="rows__what">{row.what}</p>
+						<p class="rows__text">{row.text}</p>
+						<p class="rows__links">
+							{row.links.map((link) => (
+								<a href={link.href}>
+									{link.text}
+								</a>
+							))}
+						</p>
+					</div>
+				))
+			}
+		</div>
+	</div>
+</section>

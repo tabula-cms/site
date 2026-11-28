@@ -141,11 +141,11 @@ export function edrpouLine(state, supportEmail) {
 
 /** `verdict`: 'syntax' (not an address) | 'wait' | true | false | null, as domainTakesMail answers. */
 export function emailLine(verdict, domain, supportEmail) {
-	if (verdict === 'syntax') return { state: 'bad', text: 'Адреса записана неправильно: перевірте, чи є в ній @ і назва поштового сервісу латинкою.' };
+	if (verdict === 'syntax') return { state: 'bad', text: 'Адресу записано неправильно: перевірте, чи є в ній знак @ і назва поштового сервісу латинкою.' };
 	if (verdict === 'wait') return { state: 'wait', text: 'Перевіряємо адресу…' };
-	if (verdict === true) return { state: 'ok', text: `Поштовий сервіс ${domain} існує. Після заявки на цю адресу прийде лист-підтвердження.` };
+	if (verdict === true) return { state: 'ok', text: `Поштовий сервіс ${domain} існує. Після заявки на цю адресу надійде лист-підтвердження.` };
 	if (verdict === false) {
-		return { state: 'bad', text: `Поштового сервісу ${domain} не існує: перевірте адресу після @. Якщо адреса точно правильна, напишіть нам на ${supportEmail}.` };
+		return { state: 'bad', text: `Поштового сервісу ${domain} не існує: перевірте частину адреси після @. Якщо адреса точно правильна, напишіть нам на ${supportEmail}.` };
 	}
 	return { state: '', text: '' };
 }

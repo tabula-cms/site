@@ -28,7 +28,7 @@ const demoStart = `${offer.demoUrl.replace(/\/+$/, '')}/__demo/start`;
 
 	<p>
 		Годину ви працюєте з власною копією вигаданого шкільного сайту: додаєте новини, змінюєте вигляд, заповнюєте
-		сторінки. Нічого не треба встановлювати, пароль не потрібен — лише ваша пошта.
+		сторінки. Встановлювати нічого не треба, пароль не потрібен: достатньо вашої електронної пошти.
 	</p>
 
 	<div class="try" data-demo-try data-cp={offer.cpUrl} data-sitekey={offer.demoTurnstileSiteKey}>
@@ -75,7 +75,7 @@ const demoStart = `${offer.demoUrl.replace(/\/+$/, '')}/__demo/start`;
 					aria-describedby="try-institution-hint"
 				/>
 				<p class="try__hint" id="try-institution-hint">
-					Назва чи громада — щоб ми знали, хто цікавиться. На демо-сайті її не буде.
+					Назва закладу чи громада: так ми знатимемо, хто цікавиться. На демо-сайті її не буде.
 				</p>
 			</div>
 
@@ -105,8 +105,8 @@ const demoStart = `${offer.demoUrl.replace(/\/+$/, '')}/__demo/start`;
 
 		<section class="try__code" data-try-code hidden aria-labelledby="try-code-title">
 			<p id="try-code-title" aria-live="polite">
-				Ми надіслали код на <strong data-try-email></strong>. Лист зазвичай приходить за хвилину. Якщо його немає,
-				подивіться в «Спамі» та «Промоакціях».
+				Ми надіслали код на <strong data-try-email></strong>. Лист зазвичай надходить за хвилину. Якщо його немає,
+				перевірте папки «Спам» і «Промоакції».
 			</p>
 			<p class="try__hint">
 				Діє лише останній код. Якщо листа немає й за дві хвилини, напишіть на <a href={`mailto:${offer.supportEmail}`}
@@ -146,8 +146,8 @@ const demoStart = `${offer.demoUrl.replace(/\/+$/, '')}/__demo/start`;
 		</div>
 		<div class="try__state" data-try-full tabindex="-1" hidden>
 			<p>
-				Зараз демо переповнене: усі місця зайняті, і черга задовга. Спробуйте трохи пізніше, наприклад за годину. А
-				поки — <a href={`${root}editor/`}>посібник</a>.
+				Зараз демо переповнене: усі місця зайняті, і черга задовга. Спробуйте трохи пізніше, наприклад за годину. Тим
+				часом можна переглянути <a href={`${root}editor/`}>посібник</a>.
 			</p>
 		</div>
 

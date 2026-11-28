@@ -1,6 +1,8 @@
 ---
 // Section 10: Ціна. The sums and dates come from src/config/offer.mjs; never typed here.
-import { offer, includesShort, formatDateLongYear, formatUah, nextDay, yearOf } from '../../../config/offer.mjs';
+// Owner, 2026-11-28: the section says first that the server is not paid for separately, and the card ends with «Без доплат»,
+// three lines with 0 ₴ on the right (`freeStart`): what people expect to pay for on top and do not.
+import { offer, includesShort, freeStart, formatDateLongYear, formatUah, nextDay, yearOf } from '../../../config/offer.mjs';
 
 const base = import.meta.env.BASE_URL;
 const root = base.endsWith('/') ? base : `${base}/`;
@@ -10,8 +12,12 @@ const root = base.endsWith('/') ? base : `${base}/`;
 <section id="price" class="anchor">
 	<div class="wrap price__inner">
 		<div class="reveal price__text">
-			<h2 class="h2">Одна ціна, відома наперед</h2>
-			<p>Рахунок і акт щокварталу. Поки договір реєструють і платіж іде через казначейство, сайт працює як завжди. Пілот не зобовʼязує вас купувати послугу далі.</p>
+			<h2 class="h2">Ціна й що в неї входить</h2>
+			<p class="lead">
+				Окремо за сервер платити не треба. У {formatUah(offer.priceYearUah)} на рік входять сервер, на якому працює сайт, адреса на tabula.org.ua,
+				налаштування, перенесення старого сайту й відповіді на листи. Окремого рахунку за хостинг не буде.
+			</p>
+			<p>Рахунок і акт надсилаємо щокварталу. Пілот не зобовʼязує купувати послугу далі.</p>
 			<p class="price__link"><a href={`${root}dlia-bukhhalterii/`}>Для бухгалтерії: заява на одну сторінку, акт і рядок у плані закупівель</a></p>
 		</div>
 		<div class="reveal price-card">
@@ -20,13 +26,24 @@ const root = base.endsWith('/') ? base : `${base}/`;
 				{formatUah(offer.priceYearUah)}
 				<span>на рік з {yearOf(nextDay(offer.pilotUntil))}&#160;року</span>
 			</p>
-			<p class="price-card__sub">{formatUah(offer.priceQuarterUah)} щокварталу · без ПДВ · {formatUah(0)} за створення</p>
+			<p class="price-card__sub">{formatUah(offer.priceQuarterUah)} щокварталу · без ПДВ</p>
 			<ul class="price-card__list">
 				{
 					includesShort.map((item) => (
 						<li>
 							{item.text}
 							{item.assistant && offer.assistantStatus !== 'on' && <span class="price-card__status">Випробовуємо</span>}
+						</li>
+					))
+				}
+			</ul>
+			<p class="price-card__free-title" id="price-free">Без доплат</p>
+			<ul class="price-card__free" aria-labelledby="price-free">
+				{
+					freeStart.map((item) => (
+						<li>
+							<span>{item.text}</span>
+							<span class="price-card__zero">{formatUah(0)}</span>
 						</li>
 					))
 				}

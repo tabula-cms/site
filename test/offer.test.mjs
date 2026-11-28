@@ -5,6 +5,8 @@ import {
 	offer,
 	includes,
 	includesShort,
+	freeStart,
+	startWays,
 	withinWorkingDays,
 	formatDateLongYear,
 	formatUah,
@@ -99,8 +101,8 @@ test('includes: nothing about open code or an own server', () => {
 	for (const item of includes) assert.doesNotMatch(`${item.title} ${item.text}`, /[Вв]ідкритий код|власний сервер/);
 });
 
-test('includes: nine items with a title, a text and an icon', () => {
-	assert.equal(includes.length, 9);
+test('includes: eleven items with a title, a text and an icon', () => {
+	assert.equal(includes.length, 11);
 	for (const item of includes) {
 		assert.ok(item.title && item.text && item.icon);
 	}
@@ -257,7 +259,7 @@ test('spec 83: the operator and the lyceum are empty until the owner fills them 
 
 test('spec 83: documents, price lines and the exit steps', () => {
 	for (const doc of documents) assert.ok(['ready', 'preparing', 'onRequest', 'off'].includes(doc.status), doc.name);
-	assert.equal(priceIncludes.length, 8);
+	assert.equal(priceIncludes.length, 10);
 	assert.equal(priceIncludes.filter((i) => i.assistant).length, 1);
 	assert.equal(exitSteps.length, 6);
 	assert.ok(exitSteps[2].includes(`${offer.exitClosedDays} днів`));
@@ -333,4 +335,20 @@ test('documents: every earlier edition of the contract is kept, frozen, with its
 	}
 	const first = readFileSync(new URL('../src/content/editions/dohovir-2026-11-14.mdx', import.meta.url), 'utf8');
 	assert.ok(!first.includes('4.9.') && first.includes('4.8. Попередня оплата'));
+});
+
+test('freeStart and startWays: covered by includes, plain texts, the free ways marked', () => {
+	assert.equal(freeStart.length, 3);
+	for (const item of freeStart) {
+		for (const index of item.coveredBy) assert.ok(Number.isInteger(index) && index >= 0 && index < includes.length, item.text);
+	}
+	assert.deepEqual(startWays.map((w) => w.id), ['razom', 'perenesemo', 'sami']);
+	for (const way of startWays) {
+		assert.ok(way.title && way.note && way.text.length > 0, way.id);
+		for (const text of [way.title, way.note, ...way.text]) {
+			assert.doesNotMatch(text, /[А-ЯҐЄІЇа-яґєії]['’][А-ЯҐЄІЇа-яґєії]/, text);
+			assert.doesNotMatch(text, /самостійн/i, text);
+		}
+	}
+	assert.deepEqual(startWays.map((w) => w.free), [true, true, false]);
 });
