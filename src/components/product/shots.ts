@@ -30,6 +30,8 @@ import phonePortal from '../../assets/shots/phone-portal.webp';
 import tplPortal from '../../assets/shots/tpl-portal.webp';
 import phoneZoshyt from '../../assets/shots/phone-zoshyt.webp';
 import tplZoshyt from '../../assets/shots/tpl-zoshyt.webp';
+import phoneVizytivka from '../../assets/shots/phone-vizytivka.webp';
+import tplVizytivka from '../../assets/shots/tpl-vizytivka.webp';
 import facts from '../../assets/shots/facts.json';
 
 export const shots = {
@@ -63,6 +65,8 @@ export const shots = {
 	tplPortal,
 	phoneZoshyt,
 	tplZoshyt,
+	phoneVizytivka,
+	tplVizytivka,
 };
 
 export { facts };

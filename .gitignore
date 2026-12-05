@@ -21,3 +21,6 @@ src/content/docs/dev/
 
 # Frozen copies of the forms, written by `npm run documents:edition`.
 dist-documents/
+
+# The film's own build of the site (scripts/film.mjs).
+dist-film/

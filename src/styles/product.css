@@ -3072,6 +3072,16 @@ main[data-home] > section:not(.hero):not(#request) > :last-child {
 	margin-top: 24px;
 	margin-bottom: 32px;
 }
+/* The long film under the steps of «Як почати» (Film.astro), as wide as a laptop picture. */
+.ways__film {
+	margin-top: 40px;
+	max-width: 880px;
+}
+.ways__film-title {
+	margin: 0 0 12px;
+	font-weight: 600;
+	color: var(--ink);
+}
 /* The two actions again after «Як почати», then the quiet «more» link. */
 .ways__actions {
 	margin-top: 32px;

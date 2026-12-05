@@ -352,7 +352,7 @@ export function formatUah(n) {
 export const includesShort = Object.freeze([
 	{ text: 'Сервер у ЄС, оновлення й щоденні копії', coveredBy: [9, 4, 3] },
 	{ text: 'Адреса на tabula.org.ua або ваш домен', coveredBy: [0] },
-	{ text: 'Сайт, панель і всі вісім шаблонів', coveredBy: [1, 2] },
+	{ text: 'Сайт, панель і всі девʼять шаблонів', coveredBy: [1, 2] },
 	{ text: 'ШІ-помічник у межах ліміту', coveredBy: [6], assistant: true },
 	{ text: `Відповідь на листи — зазвичай ${withinWorkingDays(offer.supportReplyDays)}`, coveredBy: [5] },
 ]);
@@ -594,7 +594,7 @@ export const documents = Object.freeze([
 export const priceIncludes = Object.freeze([
 	{ text: 'Сервер, на якому працює сайт: окремо за хостинг платити не треба' },
 	{ text: 'Сайт за адресою ваш-заклад.tabula.org.ua або на власному домені закладу' },
-	{ text: 'Усі вісім шаблонів і готові розділи за статтею 30 Закону України «Про освіту»' },
+	{ text: 'Усі девʼять шаблонів і готові розділи за статтею 30 Закону України «Про освіту»' },
 	{ text: 'Панель керування сайтом українською' },
 	{ text: 'Щоденні зашифровані резервні копії' },
 	{ text: 'Оновлення й захищене зʼєднання (HTTPS)' },

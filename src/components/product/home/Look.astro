@@ -1,6 +1,6 @@
 ---
-// Section 8: Такий вигляд матиме ваш сайт. Four template tabs switch the laptop and the phone;
-// without JavaScript all four are shown one under another. The note of the active template is
+// Section 8: Такий вигляд матиме ваш сайт. Nine template tabs switch the laptop and the phone;
+// without JavaScript all nine are shown one under another. The note of the active template is
 // mirrored next to the tablist by src/scripts/tabs.js (`data-tabs-note`).
 import Shot from '../Shot.astro';
 import { shots } from '../shots';
@@ -15,7 +15,7 @@ const templates = [
 		name: 'Панорама',
 		laptop: shots.tplPanorama,
 		phone: shots.phonePanorama,
-		note: 'Велике фото будівлі й спокійні шрифти — класичний вигляд, що пасує будь-якому закладу.',
+		note: 'Фото будівлі довгою смугою під світлою шапкою, а під ним назва великим шрифтом. Спокійний вигляд, що пасує будь-якому закладу.',
 	},
 	{
 		id: 'vitryna',
@@ -66,6 +66,13 @@ const templates = [
 		phone: shots.phoneZoshyt,
 		note: 'Як конспект у зошиті в лінійку: червоне поле, дати на полях і зміст розділів ліворуч.',
 	},
+	{
+		id: 'vizytivka',
+		name: 'Візитівка',
+		laptop: shots.tplVizytivka,
+		phone: shots.phoneVizytivka,
+		note: 'Темна смуга з контактами вгорі, а на першому екрані колір закладу плавно переходить у фото. Назва — великими білими літерами.',
+	},
 ];
 ---
 
@@ -74,7 +81,7 @@ const templates = [
 		<div class="reveal look__head">
 			<div>
 				<h2 class="h2">Шаблони</h2>
-				<p class="lead">Такий вигляд матиме ваш сайт. Шаблонів вісім, і змінити його можна будь-коли: зміст залишиться.</p>
+				<p class="lead">Такий вигляд матиме ваш сайт. Шаблонів девʼять, і змінити його можна будь-коли: зміст залишиться.</p>
 			</div>
 			<a class="look__link" href={demoHref(root)}>{exampleIsSeparate() ? 'Відкрити приклад сайту' : 'Спробувати демо'}</a>
 		</div>
