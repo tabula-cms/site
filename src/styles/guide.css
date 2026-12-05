@@ -316,6 +316,15 @@
 	background: currentColor;
 	vertical-align: 0.1em;
 }
+.guide-hero__film {
+	max-width: 48rem;
+	margin-top: 1.75rem;
+}
+.guide-hero__film > p {
+	margin: 0 0 0.625rem;
+	font-weight: 600;
+	color: var(--sl-color-white);
+}
 .guide-hero #_top {
 	font-size: clamp(1.625rem, 1.1rem + 2.2vw, 2.5rem);
 	line-height: 1.15;

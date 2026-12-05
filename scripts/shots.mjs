@@ -59,8 +59,8 @@ export const PUBLIC_HOST = 'licey0.tabula.org.ua';
  *    `runner: 'kep'` hands the row to scripts/lib/shot-kep-line.cjs (it needs a site of its own).
  *  - kind 'photo': a CC0 photo copied from tabula's test/fixtures/school-seed/photos/<file>.webp.
  */
-// The eight templates of the home's «Такий вигляд матиме ваш сайт», in the order of its tabs.
-export const TEMPLATES = Object.freeze(['panorama', 'vitryna', 'stend', 'shkilna', 'hazeta', 'afisha', 'portal', 'zoshyt']);
+// The nine templates of the home's «Такий вигляд матиме ваш сайт», in the order of its tabs.
+export const TEMPLATES = Object.freeze(['panorama', 'vitryna', 'stend', 'shkilna', 'hazeta', 'afisha', 'portal', 'zoshyt', 'vizytivka']);
 
 // The panel's content area on a 1440x900 desktop screen (the sidebar and the top bar are cut off), 16:9 like the
 // laptop screen of the home's «Панель»: the whole width of the content, so no button is cut off at the right edge.

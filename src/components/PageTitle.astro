@@ -2,11 +2,12 @@
 // Override of Starlight's PageTitle (registered in astro.config.mjs). Every page keeps Starlight's own title; the guide's
 // landing (/editor/, when the imported guide has short articles: issue #57) becomes a hero in the product's look: the
 // label «Посібник редактора», the title, and the site's search (Starlight's own Pagefind dialog in the header) as a big
-// search field. The field is a button that opens that same dialog: Starlight ships the search script, so without
+// search field, then the long film «Від заявки до готового сайту» (Film.astro). The field is a button that opens that same dialog: Starlight ships the search script, so without
 // JavaScript there is no search at all and the button stays hidden, as the header's own button stays disabled.
 // The rest of the landing is the README rearranged by the Markdown plugin (src/lib/guide-layout.mjs).
 import Default from '@astrojs/starlight/components/PageTitle.astro';
 import guide from 'virtual:tabula/guide';
+import Film, { FILM_MINUTES } from './product/Film.astro';
 
 const isLanding = Astro.locals.starlightRoute.id === 'editor' && guide?.hasArticles === true;
 ---
@@ -23,6 +24,10 @@ const isLanding = Astro.locals.starlightRoute.id === 'editor' && guide?.hasArtic
 				</svg>
 				<span>Пошук у посібнику</span>
 			</button>
+			<div class="guide-hero__film">
+				<p>Від заявки до готового сайту: відео на {FILM_MINUTES} хв</p>
+				<Film from="/editor/" />
+			</div>
 		</div>
 	) : (
 		<Default />

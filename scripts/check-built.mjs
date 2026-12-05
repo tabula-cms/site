@@ -1347,6 +1347,7 @@ function main() {
 				})) fail(`dist/${rel}`, problem);
 			const pageUrl = `${SITE_ORIGIN}${base.replace(/\/$/, '')}/${rel.replace(/index\.html$/, '').split(path.sep).join('/')}`;
 			for (const problem of checkCanonicalOg(html, { url: pageUrl, exists: (url) => builtFileExists(distDir, base, rel, new URL(url).pathname) })) fail(`dist/${rel}`, problem);
+			for (const problem of checkGuideClips(html, (url) => builtFileExists(distDir, base, rel, url))) fail(`dist/${rel}`, problem);
 		} else {
 			for (const problem of checkDocChrome(html, base)) fail(`dist/${rel} header/footer`, problem);
 			for (const problem of checkDocGuide(html)) fail(`dist/${rel}`, problem);

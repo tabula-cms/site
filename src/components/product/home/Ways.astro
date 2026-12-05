@@ -2,8 +2,9 @@
 // «Як почати» (owner, 2026-11-28), right after the hero: the steps from the demo to a working site, as numbered steps
 // (the home's one pattern for a sequence, `.numbered`); the third step holds the three ways to set the site up
 // (`startWays` of offer.mjs, also on «Як це працює», `#yak-pochaty`). Without a public demo the first step is left out.
-// The two actions repeat after the steps (Plerdy's landing-page checklist: the CTA again after «how it works»).
+// Under the steps the long film «Від заявки до готового сайту» (Film.astro). The two actions repeat after the steps (Plerdy's landing-page checklist: the CTA again after «how it works»).
 import { offer, startWays, formatDateLongYear, requestHref } from '../../../config/offer.mjs';
+import Film, { FILM_MINUTES } from '../Film.astro';
 
 const base = import.meta.env.BASE_URL;
 const root = base.endsWith('/') ? base : `${base}/`;
@@ -51,6 +52,10 @@ const count = tryOpen ? 'чотири' : 'три';
 				<p>Щоб працювати далі, керівник підписує заяву на одну сторінку.</p>
 			</li>
 		</ol>
+		<div class="ways__film">
+			<p class="ways__film-title">Як це виглядає: від заявки до готового сайту, відео на {FILM_MINUTES} хв</p>
+			<Film from="/" />
+		</div>
 		<div class="ways__actions">
 			{tryOpen && <a class="btn btn-main btn-lg" href={`${root}sprobuvaty/`}>Спробувати демо</a>}
 			<a class={tryOpen ? 'btn btn-line btn-lg' : 'btn btn-main btn-lg'} href={requestHref(root, true)}>Подати заявку</a>

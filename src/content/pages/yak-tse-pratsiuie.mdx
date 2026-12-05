@@ -13,6 +13,7 @@ import ChoiceCards from '../../components/product/audience/ChoiceCards.astro';
 import CardGrid from '../../components/product/audience/CardGrid.astro';
 import Card from '../../components/product/audience/Card.astro';
 import Faq from '../../components/product/audience/Faq.astro';
+import Film, { FILM_MINUTES } from '../../components/product/Film.astro';
 
 export const pilotEnd = formatDateLongYear(offer.pilotUntil);
 export const paidFrom = formatDateLongYear(nextDay(offer.pilotUntil));
@@ -91,6 +92,10 @@ export const security = `mailto:${offer.supportEmail}?subject=${encodeURICompone
 </Card>
 ))}
 </ChoiceCards>
+
+Як це виглядає від заявки до готового сайту, показує відео на {FILM_MINUTES} хв:
+
+<Film from="/yak-tse-pratsiuie/" />
 
 <h2 id="yak-perenesty">Як перенести старий сайт</h2>
 
