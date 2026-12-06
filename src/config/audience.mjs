@@ -3,7 +3,7 @@
 // lead, the four «Коротко» facts, the buttons, the note and the end of the page — is here, so RolePage.astro can
 // place the table of contents between the hero and the body. Every number, date and address comes from offer.mjs.
 // Texts are the spec's, verbatim; `typo()` puts the no-break spaces when the components render them.
-import { offer, authorsLine, formatDateLongYear, formatGrn, nextDay, yearOf } from './offer.mjs';
+import { offer, authorsLine, firstPaidYearUah, formatDateLongYear, formatGrn, nextDay, yearOf } from './offer.mjs';
 
 const pilotEnd = formatDateLongYear(offer.pilotUntil);
 const paidYear = yearOf(nextDay(offer.pilotUntil));
@@ -83,7 +83,7 @@ export const HEROES = Object.freeze({
 		heading: 'Сайт закладу з усіма розділами статті 30. Вести його може ваш працівник',
 		lead: 'Tabula — це готовий сайт для школи, садочка чи коледжу. На ньому вже є розділи для всієї інформації, яку стаття 30 Закону України «Про освіту» вимагає оприлюднювати. Сервер, оновлення й резервні копії ми беремо на себе, а ваші працівники лише наповнюють сайт.',
 		facts: [
-			{ title: `Безкоштовно до ${pilotEnd}.`, text: `Далі — ${formatGrn(offer.priceYearUah)} на рік, оплата щокварталу після підписання акта.` },
+			{ title: `Безкоштовно до ${pilotEnd}.`, text: `Далі — ${formatGrn(firstPaidYearUah)} до кінця ${paidYear} року, потім ${formatGrn(offer.priceYearUah)} на рік. Оплата щокварталу після підписання акта.` },
 			{ title: 'Розділи за статтею 30 уже є.', text: 'Панель керування сайтом показує, що ще не заповнено.' },
 			{ title: 'Дані — на серверах у Європейському Союзі.', text: 'Жодних російських сервісів.' },
 			{ title: 'Пробний період ні до чого не зобовʼязує.', text: 'Якщо не підійде, документи, фото й новини заберете одним архівом.' },

@@ -584,13 +584,13 @@ test('spec 83: a placeholder of the spec fails the page', () => {
 
 test('spec 83: the price, the dates and the reply times are the ones of offer.mjs', () => {
 	const nb = '\u00a0';
-	const good = `Безкоштовно до 31${nb}грудня${nb}2026 року. 4${nb}800${nb}грн на рік, 1${nb}200 грн щокварталу. Перевірено 9 листопада 2026 року. Ми відповімо протягом 2 робочих днів; відповідаємо протягом 2 робочих днів. Послуги вартістю менше ніж 200 000 грн на рік. До 31 грудня 2026 року сайт працює безкоштовно.`;
+	const good = `Безкоштовно до 31${nb}березня${nb}2027 року. 4${nb}800${nb}грн на рік, 1${nb}200 грн щокварталу. Перевірено 9 листопада 2026 року. Ми відповімо протягом 2 робочих днів; відповідаємо протягом 2 робочих днів. Послуги вартістю менше ніж 200 000 грн на рік. До 31 березня 2027 року сайт працює безкоштовно.`;
 	assert.deepEqual(checkOfferNumbers(good), []);
 	assert.equal(checkOfferNumbers('4 900 грн на рік').length, 1);
 	assert.equal(checkOfferNumbers('4 800 ₴ / рік').length, 0);
 	assert.equal(checkOfferNumbers('1 500 грн щокварталу').length, 1);
-	assert.equal(checkOfferNumbers('безкоштовно до 30 грудня 2026 року').length, 1);
-	assert.equal(checkOfferNumbers('до 1 січня 2027 року сайт працює безкоштовно').length, 1);
+	assert.equal(checkOfferNumbers('безкоштовно до 30 березня 2027 року').length, 1);
+	assert.equal(checkOfferNumbers('до 1 квітня 2027 року сайт працює безкоштовно').length, 1);
 	assert.equal(checkOfferNumbers('Перевірено 8 листопада 2026 року').length, 1);
 	assert.equal(checkOfferNumbers('ми відповімо протягом 3 робочих днів').length, 1);
 	assert.equal(checkOfferNumbers('відповідаємо протягом 5 робочих днів').length, 1);

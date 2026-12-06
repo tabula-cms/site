@@ -9,11 +9,12 @@
 // publishes the details openly on «Для бухгалтерії». They live only in `offer.operator` below, filled in by the owner;
 // an empty field is not shown. No real details are ever typed anywhere else.
 
-import { formatDateLongYear, formatGrn, formatNumber, nextDay, yearOf } from '../../scripts/lib/documents/format.mjs';
+import { formatDateLong, formatDateLongYear, formatGrn, formatNumber, nextDay, yearOf } from '../../scripts/lib/documents/format.mjs';
 
 export const offer = Object.freeze({
 	// Decision 2: the last day of the free pilot (ISO date). The paid period starts the next day.
-	pilotUntil: '2026-12-31',
+	// Owner's decision, 2026-12-06 (issue #85): the end of the first quarter of 2027, so the first paid year is 1 April - 31 December.
+	pilotUntil: '2027-03-31',
 	// Decision 3: the public price per site, without VAT, in hryvnias.
 	priceYearUah: 4800,
 	// Owner's decision, 2026-11-14: every new institution gets this many free calendar days from the day it joins, so
@@ -142,17 +143,21 @@ export const offer = Object.freeze({
 	contractUntil: '2027-12-31',
 	paymentBankDays: 20,
 	// The date of the contract's edition at /dohovir/ (ISO). The applications name it, so a change of the contract's
-	// text is a new edition with a new date here, and `npm run documents` again. 2026-11-17 (п. 4.9, payment by another
-	// person) is a placeholder date until the owner confirms the edition on merge.
-	contractEdition: '2026-11-17',
+	// text is a new edition with a new date here, and `npm run documents` again. 2026-12-06 (the edition that moved the
+	// free period to 31 March 2027, issue #85) is a placeholder date until the owner confirms the edition on merge.
+	contractEdition: '2026-12-06',
 	// The earlier editions (п. 10.3: every edition stays on the site): each is frozen at /dohovir/<edition>/
 	// (src/content/editions/dohovir-<edition>.mdx, rendered by src/pages/dohovir/[edition].astro) with its own PDF;
 	// /dohovir/<contractEdition>/ redirects to /dohovir/ (astro.config.mjs), the address the forms cite.
-	contractArchive: Object.freeze([Object.freeze({ edition: '2026-11-14', pdf: 'dokumenty/dohovir-2026-11-14.pdf' })]),
+	contractArchive: Object.freeze([
+		Object.freeze({ edition: '2026-11-17', pdf: 'dokumenty/dohovir-2026-11-17.pdf' }),
+		Object.freeze({ edition: '2026-11-14', pdf: 'dokumenty/dohovir-2026-11-14.pdf' }),
+	]),
 	graceDays: 45,
-	// Spec 84, decision 15: the pilot goes on (the same contract, the same monthly acts) until the contract for the paid
-	// year is made, but not past this day — graceDays calendar days from the day after pilotUntil (test/offer.test.mjs).
-	graceUntil: '2027-02-14',
+	// Spec 84, decision 15: after the trial the site goes on (the same contract; no monthly acts; the site is never switched
+	// off for this, п. 8.4) while the first yearly application is awaited, up to this day — graceDays calendar days from the
+	// day after pilotUntil (test/offer.test.mjs); then the head is written to.
+	graceUntil: '2027-05-15',
 	noticeDays: 60,
 	// The law's numbers the pages repeat (checked on checkedOn; the sources are listed on «Для бухгалтерії»).
 	law: Object.freeze({
@@ -529,12 +534,12 @@ export const decisions = Object.freeze({
 		text: null,
 		todo: 'чи може бути два адміністратори',
 	}),
-	// Decision 2 (confirmed by the owner, 2026-11-14): one act for the whole pilot, not monthly ones — every free act costs
-	// the institution a Treasury statement and an estimate change (Для бухгалтерії, the trial stage).
-	// statement and an estimate change (Для бухгалтерії, the trial stage).
+	// Decision 2 (confirmed by the owner, 2026-11-14; issue #85): no monthly acts — every free act costs the institution a
+	// Treasury statement and an estimate change. One act on the last day of the trial, and one on 31 December when the
+	// trial crosses the year (п. 3.4 of the contract; Для бухгалтерії, the trial stage).
 	pilotActs: Object.freeze({
 		confirmed: true,
-		text: `Акт один — в останній день пробного періоду.`,
+		text: `Акт складаємо в останній день пробного періоду, а якщо він переходить на наступний календарний рік — ще й 31 грудня.`,
 	}),
 	// Decision 2: the value of the pilot's services in the act (Для бухгалтерії, «Коротко», «Пробний період»).
 	pilotActValue: Object.freeze({
@@ -546,10 +551,10 @@ export const decisions = Object.freeze({
 		confirmed: true,
 		text: `Договір продовжується автоматично, а ціна не змінюється протягом року. Заклад платить у межах бюджетних асигнувань протягом ${offer.paymentBankDays} робочих днів після підписання акта. Якщо асигнувань не виділили, заклад може відмовитися від договору без строку попередження. Штрафів і пені договір не містить.`,
 	}),
-	// Decision 4: free days from 1 January until the contract is made (Для директора, FAQ).
+	// Decision 4: free days from the first day of the paid period until the yearly application is signed (Для директора, FAQ).
 	januaryGrace: Object.freeze({
 		confirmed: true,
-		text: `Сайт працює далі: договір продовжується автоматично. Річну заяву заклад підписує в січні, після затвердження кошторису; ми чекаємо на неї ${offer.graceDays} календарних днів від ${formatDateLongYear(nextDay(offer.pilotUntil))}, тобто до ${formatDateLongYear(offer.graceUntil)}.`,
+		text: `Сайт працює далі: договір продовжується автоматично. Першу річну заяву заклад підписує до закінчення пробного періоду, після затвердження кошторису. Якщо вона ще не підписана, ми чекаємо на неї ${offer.graceDays} календарних днів від ${formatDateLongYear(nextDay(offer.pilotUntil))}, тобто до ${formatDateLongYear(offer.graceUntil)}, а потім напишемо керівникові закладу. Сайт ми через це не вимикаємо.`,
 	}),
 	// Decision 4: a late payment (Для бухгалтерії, «Довідка»; Ціна й оплата, its own section).
 	latePayment: Object.freeze({
@@ -565,6 +570,40 @@ export const decisions = Object.freeze({
 	}),
 });
 
+/**
+ * The sum for the first paid calendar year by п. 4.7 of the contract: the full quarters from the first paid day to 31 December
+ * at `priceQuarterUah`, plus, when the first paid day is inside a quarter, `priceQuarterUah` × the days from that day to the
+ * quarter's end ÷ the quarter's days, rounded to the kopeck. 3 600 for a paid period that starts on 1 April 2027.
+ */
+export function firstPaidYearSum(pilotUntil = offer.pilotUntil, quarterUah = offer.priceQuarterUah) {
+	const [y, m, d] = nextDay(pilotUntil).split('-').map(Number);
+	const startMonth = Math.floor((m - 1) / 3) * 3; // 0-based month the started quarter begins in
+	const quarterStart = Date.UTC(y, startMonth, 1);
+	const quarterEnd = Date.UTC(y, startMonth + 3, 1); // the day after the quarter
+	const start = Date.UTC(y, m - 1, d);
+	const DAY = 86400000;
+	const quartersAfter = (12 - startMonth) / 3 - 1; // whole quarters after the started one
+	if (start === quarterStart) return quarterUah * (quartersAfter + 1);
+	const part = Math.round((quarterUah * ((quarterEnd - start) / DAY) * 100) / ((quarterEnd - quarterStart) / DAY)) / 100;
+	return Math.round((part + quarterUah * quartersAfter) * 100) / 100;
+}
+
+/** The first paid year's sum for the current `pilotUntil` (3 600 now): the estimate «Для бухгалтерії» and the FAQ quote. */
+export const firstPaidYearUah = firstPaidYearSum();
+
+const MONTHS_NOMINATIVE = ['січень', 'лютий', 'березень', 'квітень', 'травень', 'червень', 'липень', 'серпень', 'вересень', 'жовтень', 'листопад', 'грудень'];
+
+/** `'2027-04-01'` -> `'квітня'` (the month of an ISO date, genitive: «з квітня 2027 року»). */
+export function monthGenitive(iso) {
+	return formatDateLong(iso).replace(/^\d+ /, '').replace(/ \d{4}$/, '');
+}
+
+/** `'2027-03-31'` -> `'березень 2027 року'` (month and year, nominative: the old «січень 2027 року» form of a plan line). */
+export function monthYearNominative(iso) {
+	const [y, m] = iso.split('-').map(Number);
+	return `${MONTHS_NOMINATIVE[m - 1]} ${y} року`;
+}
+
 /** The text of a confirmed decision, or null (unconfirmed or without a wording): the page then leaves it out. */
 export function decided(key, all = decisions) {
 	const d = all[key];
@@ -578,10 +617,10 @@ export function decided(key, all = decisions) {
 export const documents = Object.freeze([
 	{ name: 'Договір приєднання (оферта)', why: 'умови, однакові для всіх закладів; примірник із КЕП виконавця надсилаємо разом із заявою', when: 'до підписання заяви', status: 'ready', pdf: 'dokumenty/dohovir.pdf' },
 	{ name: 'Заява про приєднання на пробний період і акт до неї', why: 'для пробного періоду; заповнену заяву з нашим підписом надсилаємо закладу', when: 'до підписання', status: 'ready', pdf: 'dokumenty/zaiava-probnyi-period.pdf' },
-	{ name: `Річна заява на ${yearOf(nextDay(offer.pilotUntil))} рік`, why: 'для основної закупівлі й реєстрації зобовʼязання в Казначействі', when: 'у січні, після затвердження кошторису', status: 'ready', pdf: 'dokumenty/richna-zaiava.pdf' },
+	{ name: `Річна заява на ${yearOf(nextDay(offer.pilotUntil))} рік`, why: 'для основної закупівлі й реєстрації зобовʼязання в Казначействі', when: 'до закінчення пробного періоду, після затвердження кошторису', status: 'ready', pdf: 'dokumenty/richna-zaiava.pdf' },
 	{ name: 'Акт приймання-передачі наданих послуг і рахунок на оплату', why: 'для щоквартальної оплати', when: 'щокварталу', status: 'ready', pdf: 'dokumenty/akt-i-rakhunok.pdf' },
 	{ name: 'Згода Замовника на оплату рахунку іншою особою', why: 'якщо квартал оплачує не заклад, а інша особа; рахунок лишається виписаним на заклад', when: 'до оплати такого кварталу', status: 'ready', pdf: 'dokumenty/zghoda-oplata-inshoiu-osoboiu.pdf' },
-	{ name: 'Зразок протоколу уповноваженої особи', why: 'щоб внести закупівлю до річного плану', when: 'до січня', status: 'ready', pdf: 'dokumenty/protokol-upovnovazhenoi-osoby.pdf' },
+	{ name: 'Зразок протоколу уповноваженої особи', why: 'щоб внести закупівлю до річного плану', when: 'до підписання річної заяви', status: 'ready', pdf: 'dokumenty/protokol-upovnovazhenoi-osoby.pdf' },
 	{ name: 'Зразок наказу про прийняття безоплатно отриманих послуг', why: 'для обліку пробного періоду', when: 'після акта пробного періоду', status: 'ready', pdf: 'dokumenty/nakaz-bezoplatni-posluhy.pdf' },
 	{ name: 'Зразок наказу про призначення працівника, який веде сайт', why: 'щоб призначити відповідального', when: 'на початку роботи', status: 'ready', pdf: 'dokumenty/nakaz-vidpovidalnyi-za-sait.pdf' },
 	{ name: 'Зразок згоди батьків на фото й відео дитини', why: 'для публікації фото', when: 'до зйомки', status: 'ready', pdf: 'dokumenty/zghoda-batkiv.pdf' },
