@@ -15,6 +15,10 @@ import {
 	footerLine,
 	authorsLine,
 	decisions,
+	monthGenitive,
+	monthYearNominative,
+	firstPaidYearUah,
+	firstPaidYearSum,
 	decided,
 	documents,
 	priceIncludes,
@@ -351,4 +355,33 @@ test('freeStart and startWays: covered by includes, plain texts, the free ways m
 		}
 	}
 	assert.deepEqual(startWays.map((w) => w.free), [true, true, false]);
+});
+
+test('issue #85: the first paid year by п. 4.7 — 3 600 for 1 April 2027, pro rata for a start inside a quarter', () => {
+	assert.equal(offer.pilotUntil, '2027-03-31');
+	assert.equal(firstPaidYearUah, 3600);
+	assert.equal(firstPaidYearUah, offer.priceQuarterUah * 3);
+	// the old date: the whole year
+	assert.equal(firstPaidYearSum('2026-12-31', 1200), 4800);
+	// from 15 May: 47 of the second quarter's 91 days, then two whole quarters
+	assert.equal(firstPaidYearSum('2027-05-14', 1200), 3019.78);
+	// from 15 August: 47 of the third quarter's 92 days, then one whole quarter
+	assert.equal(firstPaidYearSum('2027-08-14', 1200), 1813.04);
+	// from 1 October: one whole quarter
+	assert.equal(firstPaidYearSum('2027-09-30', 1200), 1200);
+	// the grace period ends graceDays after the paid period starts
+	assert.equal(offer.graceUntil, '2027-05-15');
+});
+
+test('issue #85: the decisions on the acts and the grace period say what the contract says', () => {
+	assert.ok(decisions.pilotActs.text.includes('31 грудня'));
+	assert.ok(!/щомісяц/i.test(decisions.pilotActs.text));
+	assert.ok(decisions.januaryGrace.text.includes(formatDateLongYear('2027-05-15')));
+	assert.ok(decisions.januaryGrace.text.includes('Сайт ми через це не вимикаємо'));
+	assert.ok(!decisions.januaryGrace.text.includes('в січні'));
+});
+
+test('issue #85: the month helpers follow pilotUntil', () => {
+	assert.equal(monthGenitive(nextDay(offer.pilotUntil)), 'квітня');
+	assert.equal(monthYearNominative(offer.pilotUntil), 'березень 2027 року');
 });

@@ -2,7 +2,7 @@
 // Section 10: Ціна. The sums and dates come from src/config/offer.mjs; never typed here.
 // Owner, 2026-11-28: the section says first that the server is not paid for separately, and the card ends with «Без доплат»,
 // three lines with 0 ₴ on the right (`freeStart`): what people expect to pay for on top and do not.
-import { offer, includesShort, freeStart, formatDateLongYear, formatUah, nextDay, yearOf } from '../../../config/offer.mjs';
+import { offer, includesShort, freeStart, formatDateLongYear, formatUah, monthGenitive, nextDay, yearOf } from '../../../config/offer.mjs';
 
 const base = import.meta.env.BASE_URL;
 const root = base.endsWith('/') ? base : `${base}/`;
@@ -24,7 +24,7 @@ const root = base.endsWith('/') ? base : `${base}/`;
 			<p class="chip">До {formatDateLongYear(offer.pilotUntil)} — безкоштовно</p>
 			<p class="price-card__sum">
 				{formatUah(offer.priceYearUah)}
-				<span>на рік з {yearOf(nextDay(offer.pilotUntil))}&#160;року</span>
+				<span>на рік з {monthGenitive(nextDay(offer.pilotUntil))}&#160;{yearOf(nextDay(offer.pilotUntil))}&#160;року</span>
 			</p>
 			<p class="price-card__sub">{formatUah(offer.priceQuarterUah)} щокварталу · без ПДВ</p>
 			<ul class="price-card__list">

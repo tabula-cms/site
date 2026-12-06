@@ -8,7 +8,7 @@
 // above the laptop must stay short enough that the laptop starts on the first screen at 390×844 (npm run budget).
 import Shot from '../Shot.astro';
 import { shots, HERO } from '../shots';
-import { offer, formatDateLongYear, formatUah, nextDay, yearOf, demoHref, exampleIsSeparate, requestHref, heroSituations, heroKinds } from '../../../config/offer.mjs';
+import { offer, formatDateLongYear, formatUah, monthGenitive, nextDay, yearOf, demoHref, exampleIsSeparate, requestHref, heroSituations, heroKinds } from '../../../config/offer.mjs';
 
 const base = import.meta.env.BASE_URL;
 const root = base.endsWith('/') ? base : `${base}/`;
@@ -58,7 +58,7 @@ const example = exampleIsSeparate();
 				<p class="hero__price">
 					<span class="hero__sum">{formatUah(offer.priceYearUah)}</span>
 					<span class="hero__per">
-						<span class="hero__per-main">на&#160;рік з&#160;{yearOf(nextDay(offer.pilotUntil))}&#160;року</span>
+						<span class="hero__per-main">на&#160;рік з&#160;{monthGenitive(nextDay(offer.pilotUntil))}&#160;{yearOf(nextDay(offer.pilotUntil))}&#160;року</span>
 						<span>сервер, адреса й підтримка в ціні</span>
 					</span>
 				</p>
