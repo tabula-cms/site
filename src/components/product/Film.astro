@@ -1,10 +1,12 @@
 ---
-// The long film «Від заявки до готового сайту» (scripts/film.mjs, `npm run film`): the player of
-// public/guide/clips/vid-zaiavky-do-saitu.mp4 with its poster and the music's credit, the same markup as every clip of
-// the guide (clipFigure() of scripts/lib/docs-transform.mjs: controls, preload="none", no autoplay, the credit as the
-// <figcaption>; check-built's checkGuideClips holds it on every page). Shown on the home's «Як почати», on «Як це
-// працює» (#yak-pochaty) and on the guide's landing. `from` is the page's own URL inside the site ('/', '/editor/', …):
-// the files are linked relative to it, so any base works.
+// The films of the site: the long film «Від заявки до готового сайту» (scripts/film.mjs, `npm run film`) and «Як працює
+// демо» (scripts/demo-film.mjs, `npm run film:demo`): the player of public/guide/clips/<name>.mp4 with its poster and
+// the music's credit, the same markup as every clip of the guide (clipFigure() of scripts/lib/docs-transform.mjs:
+// controls, preload="none", no autoplay, the credit as the <figcaption>; check-built's checkGuideClips holds it on
+// every page). The first film is shown on the home's «Як почати», on «Як це працює» (#yak-pochaty) and on the guide's
+// landing, the second on «Спробувати». `from` is the page's own URL inside the site ('/', '/editor/', …): the files
+// are linked relative to it, so any base works. Without props but `from` it is the first film, markup
+// unchanged; `name` and `title` name another one, and `minutes` adds the line «<lead>: відео на N хв» above the player.
 import { clipFigure } from '../../../scripts/lib/docs-transform.mjs';
 
 export const FILM = 'vid-zaiavky-do-saitu';
@@ -12,14 +14,33 @@ export const FILM_TITLE = 'Від заявки до готового сайту'
 // The film's length in whole minutes, rounded up (ffprobe of the MP4; change it with the film).
 export const FILM_MINUTES = 4;
 
+// The second film, «Як працює демо» (on «Спробувати»).
+export const DEMO_FILM = 'yak-pratsiuie-demo';
+export const DEMO_FILM_TITLE = 'Як працює демо';
+export const DEMO_FILM_MINUTES = 4;
+
 interface Props {
 	from: string;
+	name?: string;
+	title?: string;
+	minutes?: number;
 }
-const { from } = Astro.props;
-const html = clipFigure({ name: FILM, title: FILM_TITLE, fromUrl: from });
+const { from, name = FILM, title = FILM_TITLE, minutes } = Astro.props;
+const html = clipFigure({ name, title, fromUrl: from });
 ---
 
-<div class="film" set:html={html} />
+{
+	minutes === undefined ? (
+		<div class="film" set:html={html} />
+	) : (
+		<div class="film film--lead">
+			<p class="film__lead">
+				{title}: відео на {minutes} хв
+			</p>
+			<Fragment set:html={html} />
+		</div>
+	)
+}
 
 <style>
 	.film :global(figure) {
@@ -39,6 +60,14 @@ const html = clipFigure({ name: FILM, title: FILM_TITLE, fromUrl: from });
 		font-size: 13px;
 		line-height: 1.5;
 		color: var(--text, var(--sl-color-gray-3, #4a5157));
+	}
+	.film--lead {
+		margin: 28px 0;
+	}
+	.film__lead {
+		margin: 0 0 10px;
+		font-weight: 600;
+		color: var(--ink, var(--sl-color-white, #1d2125));
 	}
 	@media print {
 		.film {

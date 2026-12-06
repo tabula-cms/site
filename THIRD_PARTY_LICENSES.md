@@ -34,7 +34,7 @@ The clips of the school guide (`public/guide/clips/*.mp4`) have one piece of mus
 | Licence | **Creative Commons Attribution 4.0** (CC BY 4.0), https://creativecommons.org/licenses/by/4.0/ |
 | Taken | 2026-11-14 |
 | Changes | Shortened to each clip's length, the volume lowered, a fade in and a fade out |
-| Used in | Every clip under `public/guide/clips/` |
+| Used in | Every clip under `public/guide/clips/`, the two films included (`vid-zaiavky-do-saitu`, `yak-pratsiuie-demo`) |
 
 The attribution the licence asks for stands under every player on the site, with a link to the licence: «Музика: «Easy Lemon» —
 Kevin MacLeod (incompetech.com), ліцензія Creative Commons Attribution 4.0. Трек скорочено й приглушено.» (the import writes it,

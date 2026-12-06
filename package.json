@@ -21,7 +21,8 @@
     "budget": "node scripts/budget.mjs",
     "documents": "node scripts/documents.mjs",
     "documents:edition": "node scripts/documents-edition.mjs",
-    "film": "node scripts/film.mjs"
+    "film": "node scripts/film.mjs",
+    "film:demo": "node scripts/demo-film.mjs"
   },
   "dependencies": {
     "@astrojs/sitemap": "^3.7.4",
