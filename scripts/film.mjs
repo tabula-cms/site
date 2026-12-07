@@ -211,7 +211,9 @@ async function main() {
 	});
 	const received = letters.requestLetter({ days: offer.requestReplyDays });
 	const handover = letters.handoverLetter({
-		site: { plan_key: 'year', created_at: '2026-11-12', verified: 'yes' },
+		// A school that joins before offer.pilotUntil gets the pilot (the control plane's planForNewSite while
+		// pilot.openUntil has not passed), so its letter names the same day as the site: «безкоштовно до …».
+		site: { plan_key: 'pilot', pilot_until: offer.pilotUntil, created_at: '2026-11-12', verified: 'yes' },
 		schoolName: SCHOOL,
 		address: PUBLIC_HOST,
 		code: 'hidden',

@@ -206,7 +206,8 @@ happens in each workflow, not in the composite action. Both checkouts pass
   (test the old state with `git -C ../tabula archive origin/main docs | tar -x -C <dir>` and `TABULA_DOCS_DIR=<dir>/docs`).
 - The film (owner, 2026-12-05): one long video of what an institution sees from the request to its first site set up —
   the request form of this site, the two letters (rendered from the control plane's own `letters.js`, `requestLetter` and
-  `handoverLetter`, in a plain mailbox page; the setup code hidden behind dots), the first run of a fresh tabula site on
+  `handoverLetter`, in a plain mailbox page; the setup code hidden behind dots; the hand-over letter is a pilot site's, so its plan line names
+  `offer.pilotUntil`, the same day the site shows; re-recorded 2026-12-07 for 31 March 2027), the first run of a fresh tabula site on
   hosting, the whole setup guide and the public site. The operator's side is not shown (owner: a caption says it happens).
   `scripts/film.mjs` (`npm run film`; needs `../tabula`, `../cloud`, ffmpeg, Chromium and the credited track, `FILM_MUSIC`)
   builds this site into the gitignored `dist-film/` with Cloudflare's always-pass Turnstile key, serves the three from ONE
@@ -235,7 +236,7 @@ happens in each workflow, not in the composite action. Both checkouts pass
   broker's snapshot life. `Film.astro` takes `name`, `title` and `minutes` (with `minutes` it adds the line «…: відео на N хв»; without, the first
   film's markup is unchanged); `sprobuvaty.astro` shows it under its intro in every state of the page. A change of the broker's or the page's wording
   is a new recording. The broker's words on screen are those of tabula-cms/cloud#362 (no «безкоштовно» or «самостійно»), recorded
-  from that branch; record again from cloud's `main` once it is merged. The steady day of tabula's `clip.js` follows the broker's clock: after
+  from cloud's `main` after it was merged (re-recorded 2026-12-07 for the free period to 31 March 2027). The steady day of tabula's `clip.js` follows the broker's clock: after
   the jump the script sets the cookie `film_steady` (`steadyFor()`), so «Огляд» says the day of the return, not 12 November.
 - The guide's clips (issue #55, 2026-11-15; re-recorded smooth on 2026-12-05 — glides instead of jumps, a ring before every
   press, a fade when the clip opens another page, every press under its own caption: tabula's docs/dev/testing.md «The
