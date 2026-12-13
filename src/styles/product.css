@@ -141,7 +141,7 @@
 }
 .laptop__base {
 	height: 14px;
-	background: linear-gradient(180deg, #d7dedc, #bcc6c3);
+	background: linear-gradient(180deg, #d9dce0, #bfc3c9);
 	border-radius: 0 0 14px 14px;
 }
 .phone-frame {
@@ -211,7 +211,7 @@
 	font-weight: 600;
 	color: var(--text);
 	text-decoration: underline;
-	text-decoration-color: #b9c5c2;
+	text-decoration-color: #bcc1c7;
 	text-underline-offset: 4px;
 }
 .hero__terms:hover {
@@ -290,7 +290,7 @@
 	font-weight: 600;
 	color: var(--text);
 	text-decoration: underline;
-	text-decoration-color: #b9c5c2;
+	text-decoration-color: #bcc1c7;
 	text-underline-offset: 4px;
 }
 .hero__example a:hover {
@@ -365,7 +365,7 @@
 .hero__kinds li + li::before {
 	content: '·';
 	margin: 0 12px;
-	color: #b4bab6;
+	color: #b5b9be;
 }
 @media (max-width: 600px) {
 	/* One kind per line: separators would land at the start of a wrapped line. */
@@ -419,7 +419,7 @@
  * Every numbered section opens the same way (a hairline, the number, the H2, one lead: `.section-head`) and uses only
  * these patterns: rows divided by hairlines (`.rows`), numbered steps (`.numbered`), step tabs beside a picture
  * (`.showcase`, `.tabs`), a plain list (`.plain-list`), and one frame for the price card and the request. Links are
- * green, underlined, without arrows; one «more» link at most, as the section's last line (`.section-more`).
+ * in the accent colour, underlined, without arrows; one «more» link at most, as the section's last line (`.section-more`).
  * --------------------------------------------------------------------------------------------- */
 .section-head {
 	max-width: 760px;
@@ -608,7 +608,7 @@
 [data-note][hidden] {
 	display: none;
 }
-/* Tabs are words over a hairline; the current one is ink, 600, with a 3 px green rule under it. No pills. */
+/* Tabs are words over a hairline; the current one is ink, 600, with a 3 px accent rule under it. No pills. */
 .tab {
 	font: inherit;
 	font-weight: 500;
@@ -815,8 +815,8 @@
 	padding: 32px;
 	background-color: var(--surface);
 	background-image:
-		linear-gradient(#f0f3f2 1px, transparent 1px),
-		linear-gradient(90deg, #f0f3f2 1px, transparent 1px);
+		linear-gradient(#f1f2f4 1px, transparent 1px),
+		linear-gradient(90deg, #f1f2f4 1px, transparent 1px);
 	background-size: 24px 24px;
 	display: flex;
 	flex-wrap: wrap;
@@ -873,7 +873,7 @@
 .pill {
 	padding: 5px 10px;
 	border-radius: 999px;
-	background: #eef4f2;
+	background: #eef1f8;
 }
 .pill--on {
 	background: var(--accent);
@@ -884,11 +884,11 @@
 }
 .pills--actions .pill {
 	padding: 6px 12px;
-	border: 1.5px solid #cbd5d2;
+	border: 1.5px solid #cdd1d6;
 	background: var(--surface);
 }
 .bubble {
-	background: #eef4f2;
+	background: #eef1f8;
 	border-radius: 16px 16px 16px 4px;
 	padding: 14px 16px;
 	font-size: 16px;
@@ -942,7 +942,7 @@
 	font-weight: 600;
 }
 .file--more {
-	background: #eef4f2;
+	background: #eef1f8;
 	border: 0;
 	font-weight: 700;
 }
@@ -971,7 +971,7 @@
 	font-size: 16px;
 }
 .fields div {
-	background: #eef4f2;
+	background: #eef1f8;
 	border-radius: 12px;
 	padding: 10px 14px;
 }
@@ -1238,7 +1238,7 @@
 	margin-top: 2px;
 }
 .chat {
-	background: #f1f5f4;
+	background: #f2f3f5;
 	border-radius: 8px;
 	padding: 12px;
 	border: 1px solid var(--line);
@@ -2732,7 +2732,7 @@
 		display: block;
 		position: absolute;
 		inset: 0;
-		background: linear-gradient(180deg, rgba(31, 111, 102, 0) 70%, rgba(31, 111, 102, 0.22) 100%);
+		background: linear-gradient(180deg, rgba(42, 63, 156, 0) 70%, rgba(42, 63, 156, 0.22) 100%);
 		border-bottom: 2px solid var(--accent);
 		pointer-events: none;
 		animation: showcase-scan 1s ease-in-out 0.35s both;
@@ -2883,7 +2883,7 @@ main[data-home] > section:not(.hero) h2.law__title::before {
 		font-size: inherit;
 		font-weight: 650;
 		line-height: 1.1;
-		color: #b4bab6;
+		color: #b5b9be;
 	}
 }
 main[data-home] > #meals,

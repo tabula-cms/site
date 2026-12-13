@@ -9,15 +9,15 @@
 	--guide-surface: #ffffff;
 	--guide-shadow: none;
 	--guide-zebra: #232321;
-	--guide-step-bg: #86cfb0;
-	--guide-step-fg: #11261d;
+	--guide-step-bg: #aab8f2;
+	--guide-step-fg: #12173a;
 	--guide-image-filter: brightness(0.93);
 }
 /* Dark mode is Starlight's default (no `data-theme` in the CSS before the script runs), light overrides. */
 :root[data-theme='light'] {
 	--guide-surface: #ffffff;
-	--guide-zebra: #f6f8f6;
-	--guide-step-bg: #1e6a52;
+	--guide-zebra: #f6f7f8;
+	--guide-step-bg: #2a3f9c;
 	--guide-step-fg: #ffffff;
 	--guide-image-filter: none;
 }
@@ -69,7 +69,7 @@
 	font-weight: 700;
 }
 :root[data-theme='light'] .sl-markdown-content .guide-where strong {
-	color: #124f3d;
+	color: #18266a;
 }
 
 /* ---------------------------------------------------------------------------------------------
@@ -278,7 +278,7 @@
 }
 :root[data-theme='light'] {
 	/* The product's tile line and its «not final» ink (`.chip`). */
-	--guide-tile-line: #dee2df;
+	--guide-tile-line: #e0e2e5;
 	--guide-amber-bg: #fbf1e1;
 	--guide-amber-ink: #8a4a00;
 }

@@ -307,7 +307,7 @@
 	display: inline-block;
 	padding: 1px 9px;
 	border-radius: 8px;
-	background: #eef3f1;
+	background: #f1f2f4;
 	color: var(--ink);
 	font-weight: 600;
 	font-size: 14px;
@@ -660,7 +660,7 @@
 	.price-box,
 	.callout {
 		break-inside: avoid;
-		border-color: #9aa8a4;
+		border-color: #a0a6ad;
 	}
 	.answers__row,
 	.requisites__row {
@@ -685,7 +685,7 @@
 	.print-stamp {
 		margin: 18pt 0 0;
 		padding-top: 6pt;
-		border-top: 1px solid #9aa8a4;
+		border-top: 1px solid #a0a6ad;
 		font-size: 9pt;
 		color: #3e4e63;
 	}
@@ -870,13 +870,13 @@
 	.checklist-print__table th,
 	.checklist-print__table td {
 		padding: 2.5pt 4pt;
-		border: 0.5pt solid #6b7a76;
+		border: 0.5pt solid #6f757c;
 		vertical-align: top;
 		text-align: left;
 		overflow-wrap: anywhere;
 	}
 	.checklist-print__table thead th {
-		background: #eef3f1;
+		background: #f1f2f4;
 		font-weight: 700;
 	}
 	.checklist-print__table thead {
@@ -919,7 +919,7 @@
 		break-inside: avoid;
 	}
 	.checklist-print__group-title {
-		background: #f4f7f6;
+		background: #f5f6f7;
 		font-weight: 800 !important;
 		font-size: 9.5pt;
 	}

@@ -94,7 +94,7 @@ export default defineConfig({
 			// so this needs no base-handling here — confirmed in a built `dist/index.html`.
 			favicon: '/favicon.svg',
 			sidebar,
-			// The guide in the product's language: the teal palette and the fonts (site.css), the article typography (guide.css).
+			// The guide in the product's language: the palette and the fonts (site.css), the article typography (guide.css).
 			customCss: ['./src/styles/site.css', './src/styles/guide.css'],
 			components: {
 				// The product's header and footer on every guide page (owner, 2026-11-15: «Так, продуктова шапка»): the
