@@ -16,16 +16,18 @@
 	--surface: #ffffff;
 	--ink: #1d2125;
 	--text: #4a5157;
-	--line: #dee2df;
+	--line: #e0e2e5;
 	/* A control's edge (an outlined button, a field): at least 3:1 on white. */
 	--edge: #868c93;
-	--accent: #1e6a52;
-	--accent-hover: #175641;
-	--mint: #e8f2ee;
+	/* «Чорнило» (owner, 2026-12-13): the site's own ink blue. The admin panel keeps its green #1e6a52, so the panel's
+	 * pictures, the guide's clips and the films on these pages are green on purpose. */
+	--accent: #2a3f9c;
+	--accent-hover: #1f3080;
+	--mint: #e7ebf8;
 	--amber-bg: #fbf1e1;
 	--amber-ink: #8a4a00;
 	/* The light tint behind three moments of the home (#meals, #law, #price). */
-	--tint: #eef4f0;
+	--tint: #f1f4fb;
 	--hand: #2b4c9b;
 	--pen: #b8432a;
 	--focus: #2f7fd6;
@@ -66,7 +68,7 @@
 }
 [data-product-page] a.btn-line:hover,
 .btn-line:hover {
-	background: #f0f2ef;
+	background: #f1f2f4;
 	border-color: var(--edge);
 	color: var(--accent-hover);
 }
