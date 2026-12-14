@@ -19,15 +19,15 @@
 	--line: #e0e2e5;
 	/* A control's edge (an outlined button, a field): at least 3:1 on white. */
 	--edge: #868c93;
-	/* «Чорнило» (owner, 2026-12-13): the site's own ink blue. The admin panel keeps its green #1e6a52, so the panel's
-	 * pictures, the guide's clips and the films on these pages are green on purpose. */
-	--accent: #2a3f9c;
-	--accent-hover: #1f3080;
-	--mint: #e7ebf8;
+	/* «Чорнило» (owner, 2026-12-14): the brand's violet ink #3a3392, the colour of the mark (10.2:1 on white). The admin
+	 * panel's interface keeps its green #1e6a52, so the panel's pictures, the guide's clips and the films are green on purpose. */
+	--accent: #3a3392;
+	--accent-hover: #2c2775;
+	--mint: #ebeaf8;
 	--amber-bg: #fbf1e1;
 	--amber-ink: #8a4a00;
 	/* The light tint behind three moments of the home (#meals, #law, #price). */
-	--tint: #f1f4fb;
+	--tint: #f3f2fb;
 	--hand: #2b4c9b;
 	--pen: #b8432a;
 	--focus: #2f7fd6;
@@ -123,21 +123,47 @@
 	align-items: center;
 	gap: 28px;
 }
+/* The brand mark (owner, 2026-12-14; ../brand/logo/final): the handwritten «Табула» with its icon «Т.», the small
+ * lockup (for a height up to 40 px), drawn as a mask in the brand's ink so one file follows the colour: #3a3392 here,
+ * #c3bdf6 on the guide's dark paper (site.css), the system's text colour in forced colours. Never in a plate, never
+ * recoloured beyond these. The name is read from the hidden text, «Табула» as the mark writes it. */
 .brand {
 	display: flex;
 	align-items: center;
-	gap: 10px;
+	min-height: 44px;
 	text-decoration: none;
-	color: var(--ink);
+	color: var(--brand-ink, var(--accent));
 }
 [data-product-page] a.brand:hover {
-	color: var(--ink);
+	color: var(--brand-ink, var(--accent));
+}
+.brand__mark {
+	display: block;
+	flex: none;
+	width: 98px;
+	height: 40px;
+	background-color: currentColor;
+	-webkit-mask-image: url('../assets/brand/tabula-lockup-small-ink.svg');
+	mask-image: url('../assets/brand/tabula-lockup-small-ink.svg');
+	-webkit-mask-size: contain;
+	mask-size: contain;
+	-webkit-mask-repeat: no-repeat;
+	mask-repeat: no-repeat;
+	-webkit-mask-position: left center;
+	mask-position: left center;
+}
+@media (forced-colors: active) {
+	.brand__mark {
+		background-color: LinkText;
+	}
 }
 .brand__name {
-	font-family: var(--display);
-	font-weight: 650;
-	letter-spacing: -0.02em;
-	font-size: 20px;
+	position: absolute;
+	width: 1px;
+	height: 1px;
+	overflow: hidden;
+	clip-path: inset(50%);
+	white-space: nowrap;
 }
 .nav-links {
 	display: flex;
@@ -359,11 +385,9 @@
 	.site-header__actions {
 		gap: 8px;
 	}
-	.brand {
-		gap: 8px;
-	}
-	.brand__name {
-		font-size: 17px;
+	.brand__mark {
+		width: 84px;
+		height: 34px;
 	}
 	.site-header__actions .btn-main {
 		font-size: 14px;
@@ -404,20 +428,20 @@
 .site-footer__brand {
 	display: inline-flex;
 	align-items: center;
-	gap: 10px;
 	margin: 0;
-	font-family: var(--display);
-	font-weight: 650;
-	letter-spacing: -0.02em;
-	color: var(--ink);
-	font-size: 19px;
+	color: var(--brand-ink, var(--accent));
 	text-decoration: none;
 	min-height: 44px;
 }
-.site-footer__brand svg {
-	flex: none;
+.site-footer__brand .brand__mark {
+	width: 108px;
+	height: 44px;
 }
-.site-footer a[aria-current='page'] {
+.site-footer a.site-footer__brand[aria-current='page'] {
+	color: var(--brand-ink, var(--accent));
+	text-decoration: none;
+}
+.site-footer a[aria-current='page']:not(.site-footer__brand) {
 	color: var(--ink);
 	font-weight: 700;
 	text-decoration: underline;

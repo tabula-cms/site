@@ -1,5 +1,5 @@
 /* Tabula documentation styling: the school guide (Starlight pages) in the same language as the product pages
- * (src/styles/product.css, «Аркуш»: the admin panel's look): the ink-blue accent (the site's own since 2026-12-13; the panel keeps its green), Fixel Text for text, Fixel Display for the
+ * (src/styles/product.css, «Аркуш»: the admin panel's look): the brand's violet ink (since 2026-12-14; the panel keeps its green), Fixel Text for text, Fixel Display for the
  * page title and the sidebar group labels, a white sheet with hairlines, 8 px corners, the 3 px blue focus ring. Registered via `customCss`
  * in astro.config.mjs, followed by src/styles/guide.css (the article typography). Starlight's own hooks only:
  * its `--sl-*` custom properties and, where a property has no variable, a rule outside Starlight's cascade
@@ -15,8 +15,8 @@
 /* ---------------------------------------------------------------------------------------------
  * 1. Palette. Dark mode is Starlight's default `data-theme` (a scale in `:root`); light mode overrides it in
  * `:root[data-theme='light']`. The light values are the product tokens (--ink #1d2125, --text #4a5157, --line
- * #e0e2e5, --bg #ffffff, --accent #2a3f9c, --mint #e7ebf8). The product has no dark mode: the dark scale is the
- * admin panel's dark neutrals (paper #1b1b19, ink #ecebe6, rule #3d3c37) with the site's blue for links (#aab8f2).
+ * #e0e2e5, --bg #ffffff, --accent #3a3392, --mint #ebeaf8). The product has no dark mode: the dark scale is the
+ * admin panel's dark neutrals (paper #1b1b19, ink #ecebe6, rule #3d3c37) with the brand's dark-theme ink for links (#c3bdf6).
  *
  * Contrast (WCAG AA 4.5:1 for text): axe (wcag2aa, 2.2 AA) reports no colour-contrast violation on the guide's index, a how-to
  * and a long page, light and dark, at 1280 and 320 px.
@@ -32,9 +32,9 @@
 	--sl-color-gray-6: #262522;
 	--sl-color-black: #1b1b19;
 
-	--sl-color-accent-low: #1d2552;
-	--sl-color-accent: #7088e8;
-	--sl-color-accent-high: #aab8f2;
+	--sl-color-accent-low: #23204f;
+	--sl-color-accent: #8b84e6;
+	--sl-color-accent-high: #c3bdf6;
 
 	--sl-color-hairline: #3d3c37;
 	--sl-color-hairline-light: #3d3c37;
@@ -71,11 +71,11 @@
 
 	--edge: #868c93;
 
-	--sl-color-accent-high: #18266a;
-	--sl-color-accent: #2a3f9c;
-	--sl-color-accent-low: #e7ebf8;
+	--sl-color-accent-high: #221d5e;
+	--sl-color-accent: #3a3392;
+	--sl-color-accent-low: #ebeaf8;
 
-	--sl-color-text-accent: #2a3f9c;
+	--sl-color-text-accent: #3a3392;
 	--sl-color-text-invert: #ffffff;
 	--sl-color-bg-nav: #ffffff;
 	--sl-color-bg-sidebar: #ffffff;
@@ -273,8 +273,8 @@ body:has(.nav-menu[open]) .guide-menu-button {
 	margin-bottom: 0;
 }
 /* Dark: the product has no dark mode; the guide follows the reader's system setting, so its header and footer take the
- * guide's dark scale (site.css §1). The buttons take a lighter step of the product's blue: #2a3f9c is too dim on the dark
- * paper (1.9:1), #3d55c4 stands out like the earlier green did (2.7:1) and white text on it passes AA (6.4:1). */
+ * guide's dark scale (site.css §1). The buttons take a lighter step of the brand's ink: #3a3392 is too dim on the dark
+ * paper, #5c54c8 stands out from it and white text on it passes AA (5.9:1). */
 :root:not([data-theme='light']) :is(.site-header, .site-footer) {
 	--bg: #1b1b19;
 	--surface: #232321;
@@ -282,15 +282,17 @@ body:has(.nav-menu[open]) .guide-menu-button {
 	--text: #bdbcb5;
 	--line: #3d3c37;
 	--edge: #6b6a63;
-	--mint: #1d2552;
-	--accent: #3d55c4;
-	--accent-hover: #4a63d2;
+	--mint: #23204f;
+	--accent: #5c54c8;
+	--accent-hover: #6a62d2;
+	/* The mark's ink for the dark theme (the brand's own, 9.8:1 on the paper). */
+	--brand-ink: #c3bdf6;
 }
 :root:not([data-theme='light']) .site-header {
 	background: rgba(27, 27, 25, 0.94);
 }
 :root:not([data-theme='light']) .guide-marker {
-	color: #aab8f2;
+	color: #c3bdf6;
 }
 /* The product's hover rules are scoped to its pages (`[data-product-page] …:hover`); the same hovers here. */
 header.header .site-header :is(.nav-links a:hover, .nav-menu__panel a:hover, .nav-for > summary:hover) {
@@ -300,10 +302,10 @@ header.header .site-header .nav-for__panel a:hover {
 	background: var(--mint);
 }
 :root:not([data-theme='light']) .site-header :is(.nav-links a:hover, .nav-menu__panel a:hover, .nav-for > summary:hover, .nav-for[open] > summary, .nav-for__panel a[aria-current='page'], .nav-menu__panel a[aria-current='page']) {
-	color: #aab8f2;
+	color: #c3bdf6;
 }
 :root:not([data-theme='light']) header.header .site-header .nav-for__panel a:hover {
-	background: #1d2552;
+	background: #23204f;
 }
 :root:not([data-theme='light']) .site-header .nav-menu__heading {
 	color: #8f8e87;
@@ -312,7 +314,7 @@ header.header .site-header .nav-for__panel a:hover {
 	border-color: #6b6a63;
 }
 :root:not([data-theme='light']) .site-header .btn-line {
-	color: #aab8f2;
+	color: #c3bdf6;
 }
 :root:not([data-theme='light']) .site-header :is(.nav-menu__panel a, .nav-menu__panel .nav-menu__main) {
 	border-color: #3d3c37;

@@ -7,7 +7,11 @@ import Default from '@astrojs/starlight/components/Head.astro';
 import fixelDisplay from '../assets/fonts/fixel/FixelDisplay-Variable.woff2?url';
 import fixelText from '../assets/fonts/fixel/FixelText-Variable.woff2?url';
 const preloadFonts = [fixelDisplay, fixelText];
+// The brand's tab icons beside Starlight's favicon.svg: the .ico for browsers without SVG icons, the phone's home-screen icon.
+const root = import.meta.env.BASE_URL.replace(/\/?$/, '/');
 ---
 
 <Default {...Astro.props}><slot /></Default>
 {preloadFonts.map((href) => <link rel="preload" as="font" type="font/woff2" href={href} crossorigin />)}
+<link rel="icon" href={`${root}favicon.ico`} sizes="32x32" />
+<link rel="apple-touch-icon" href={`${root}apple-touch-icon.png`} />

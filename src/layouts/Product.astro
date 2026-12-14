@@ -56,7 +56,9 @@ const ogImageAlt = 'Демонстраційний сайт ліцею в шаб
 		<meta property="og:image:height" content="630" />
 		<meta property="og:image:alt" content={ogImageAlt} />
 		<meta name="twitter:card" content="summary_large_image" />
+		<link rel="icon" href={`${root}favicon.ico`} sizes="32x32" />
 		<link rel="icon" type="image/svg+xml" href={`${root}favicon.svg`} />
+		<link rel="apple-touch-icon" href={`${root}apple-touch-icon.png`} />
 		{preloadFonts.map((href) => <link rel="preload" as="font" type="font/woff2" href={href} crossorigin />)}
 		<slot name="head" />
 	</head>
