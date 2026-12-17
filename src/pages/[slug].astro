@@ -7,6 +7,10 @@ import { getCollection, render } from 'astro:content';
 import ProductPage from '../layouts/ProductPage.astro';
 import RolePage from '../layouts/RolePage.astro';
 import Typo from '../components/product/Typo.astro';
+import { shots } from '../components/product/shots';
+import { getImage } from 'astro:assets';
+import { offer, checkedOnFor, exampleIsSeparate, heroKinds, nextDay } from '../config/offer.mjs';
+import { articleNode, organizationNode, rootUrl, serviceNode } from '../lib/structured-data.mjs';
 
 export async function getStaticPaths() {
 	const pages = await getCollection('pages');
@@ -17,17 +21,40 @@ const { entry } = Astro.props;
 const { Content, headings } = await render(entry);
 // Spec 83 §9: the band above the footer is on every page but the request form.
 const cta = entry.id !== 'zaiavka';
+// Structured data (src/lib/structured-data.mjs): the price page names the service and its price; the law page is an
+// article dated by its «Перевірено …» date and has its own share picture (the panel's list of what to publish).
+const site = rootUrl(Astro.site, import.meta.env.BASE_URL);
+const pageUrl = new URL(Astro.url.pathname, Astro.site).href;
+const { title, description } = entry.data;
+const ogImage =
+	entry.id === 'zakon-i-sait-shkoly' ? { src: shots.adminLaw, alt: 'Перелік розділів за статтею 30 у панелі керування сайтом' } : undefined;
+// The Article's image is the page's share picture: the same getImage() call as Product.astro's, so the same file.
+const articleImage = ogImage
+	? new URL((await getImage({ src: ogImage.src, width: 1200, height: 630, fit: 'cover', position: 'top', format: 'jpg', quality: 80 })).src, Astro.site).href
+	: undefined;
+// «Демо-сайт» while the demo «Спробувати» stands in for it: linked from nowhere, kept only for old links, out of search.
+const noindex = entry.id === 'demo' && !exampleIsSeparate();
+const structuredData =
+	entry.id === 'khostynh-i-tsina'
+		? [
+				organizationNode(site, offer),
+				serviceNode(site, { priceYearUah: offer.priceYearUah, pricePage: pageUrl, kinds: heroKinds, freeUntil: offer.pilotUntil, paidFrom: nextDay(offer.pilotUntil) }),
+			]
+		: entry.id === 'zakon-i-sait-shkoly'
+			? [organizationNode(site, offer), articleNode(site, { url: pageUrl, headline: title, description, dateModified: checkedOnFor(entry.id), image: articleImage })]
+			: [];
 ---
 
 {
 	entry.data.hero ? (
-		<RolePage title={entry.data.title} description={entry.data.description} hero={entry.data.hero} headings={headings}>
+		<RolePage title={entry.data.title} description={entry.data.description} hero={entry.data.hero} headings={headings} structuredData={structuredData} ogImage={ogImage} seoTitle={entry.data.seoTitle}>
 			<Typo headings={headings}>
 				<Content />
 			</Typo>
 		</RolePage>
 	) : (
-		<ProductPage title={entry.data.title} description={entry.data.description} cta={cta}>
+		<ProductPage title={entry.data.title} description={entry.data.description} cta={cta} structuredData={structuredData} seoTitle={entry.data.seoTitle}>
+			{noindex && <meta slot="head" name="robots" content="noindex, follow" />}
 			<Typo>
 				<Content />
 			</Typo>

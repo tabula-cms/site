@@ -556,6 +556,67 @@ function serializeYamlValue(value, indent = '') {
 	throw new TypeError(`unsupported frontmatter value: ${value}`);
 }
 
+/** Plain text of one line of Markdown: images dropped, links to their text, emphasis and code marks removed. */
+function markdownToText(md) {
+	return md
+		.replace(/!\[[^\]]*\]\([^)]*\)/g, '')
+		.replace(/\[([^\]]*)\]\([^)]*\)/g, '$1')
+		.replace(/<[^>]+>/g, '')
+		.replace(/(\*\*|__|\*|_|`)/g, '')
+		.replace(/\s+/g, ' ')
+		.trim();
+}
+
+/**
+ * The page's meta description, taken from its own text (never written here): the first plain paragraph of the lead
+ * (before the first `##`), or else the lead's first numbered steps joined, or else the titles of the short articles a long page lists. Skipped: the italic role note, «Де знайти:»,
+ * images, HTML (the CMS's markers, players), a paragraph ending with a colon, tables, quotes, fenced code. Cut to `max` characters: at the
+ * last whole sentence when that keeps at least half, else at a word boundary with «…». Null when the lead has nothing usable. `body` is the page after its `#` heading.
+ */
+export function extractDescription(body, max = 155) {
+	const lead = body.split(/^##\s/m)[0].replace(/^(```|~~~)[\s\S]*?^\1/gm, '');
+	const blocks = lead
+		.split(/\n\s*\n/)
+		.map((b) => b.trim())
+		.filter(Boolean);
+	const skip = (b) =>
+		/^(#|!\[|<|\||>|\*\*Де знайти)/.test(b) ||
+		// a note or a label wholly in italics or bold («*Може адміністратор.*», «**Лише адміністратор.**»)
+		/^(\*\*|\*|_)[^*_\n][^\n]*\1$/.test(b) ||
+		// a pointer to another page: «Коротка стаття на одне завдання: [Як …](…)»
+		/^[^[\n]*:\s*\[[^\]]*\]\([^)]*\)\.?$/.test(b);
+	const isList = (b) => /^(\d+[.)]|[-*+])\s/.test(b);
+	// A paragraph that ends with a colon only introduces the list after it («Короткі статті на одне завдання:»).
+	const paragraph = blocks.find((b) => !skip(b) && !isList(b) && !/:\s*$/.test(b));
+	let text;
+	if (paragraph) text = markdownToText(paragraph);
+	else {
+		const steps = blocks.find((b) => /^\d+[.)]\s/.test(b));
+		// A long page's lead is often only the list of its short articles: their titles say what the page covers.
+		const links = blocks.find((b) => /^[-*+]\s+\[/.test(b));
+		if (steps) {
+			text = steps
+				.split('\n')
+				.filter((l) => /^\d+[.)]\s/.test(l))
+				.map((l) => markdownToText(l.replace(/^\d+[.)]\s+/, '')))
+				.join(' ');
+		} else if (links) {
+			const items = links
+				.split('\n')
+				.filter((l) => /^[-*+]\s/.test(l))
+				.map((l) => markdownToText(l.replace(/^[-*+]\s+/, '')).replace(/[.;]$/, ''));
+			text = `${items.map((t, i) => (i === 0 ? t : t.charAt(0).toLowerCase() + t.slice(1))).join('; ')}.`;
+		} else return null;
+	}
+	if (!text) return null;
+	if (text.length <= max) return text;
+	// Whole sentences when they fill at least half of the room; else a word boundary and «…».
+	const sentences = text.slice(0, max + 1).match(/^[\s\S]*[.!?](?=\s|$)/)?.[0];
+	if (sentences && sentences.length >= max / 2) return sentences;
+	const cut = text.slice(0, max - 1);
+	return `${cut.slice(0, cut.lastIndexOf(' ')).replace(/[\s.,;:—–-]+$/, '')}…`;
+}
+
 /**
  * Builds the full frontmatter block (including the `---` fences and the trailing blank line)
  * from an ordered list of `[key, value]` entries, so callers control field order.
@@ -571,10 +632,11 @@ export function buildFrontmatter(entries) {
 
 /**
  * Convenience wrapper: the frontmatter for one imported page, in the fixed field order the
- * project uses (title, lang, sidebar.order, editUrl, then `hosted: true` only for a page the CMS marks hosted-only).
+ * project uses (title, description when the page has one, lang, sidebar.order, editUrl, then `hosted: true` only for a page the CMS marks hosted-only).
  */
-export function buildPageFrontmatter({ title, lang, order, editUrl, hosted = false }) {
+export function buildPageFrontmatter({ title, description = null, lang, order, editUrl, hosted = false }) {
 	const entries = [['title', title]];
+	if (description) entries.push(['description', description]);
 	if (lang) entries.push(['lang', lang]);
 	entries.push(['sidebar', { order }]);
 	entries.push(['editUrl', editUrl]);

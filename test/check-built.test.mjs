@@ -494,7 +494,7 @@ test('checkFooterLinks: every own page is linked from the footer', () => {
 	assert.equal(checkFooterLinks('<a href="/site/b/">in the body</a>' + footer('a'), ['a', 'b'], '/site').length, 1);
 	assert.deepEqual(checkFooterLinks('<footer class="site-footer"><a href="/a/">x</a></footer>', ['a'], '/'), []);
 	// «Демо-сайт» and «Подати заявку» are not in the footer by design (main() checks they are linked elsewhere)
-	assert.deepEqual(FOOTER_EXEMPT, ['demo', 'zaiavka', 'dohovir']);
+	assert.deepEqual(FOOTER_EXEMPT, ['demo', 'zaiavka', 'dohovir', 'perenesty-sait-z-ucoz', 'sait-dlia-sadochka', 'zrazky-dokumentiv']);
 	assert.deepEqual(checkFooterLinks(footer('a'), ['a', 'demo', 'zaiavka'], '/site'), []);
 });
 
@@ -827,7 +827,7 @@ import { checkCanonicalOg } from '../scripts/check-built.mjs';
 function ogHead({ url = 'https://tabula.example.test/site/x/', canon = [url], extra = '', drop = [] } = {}) {
 	const metas = {
 		'og:type': 'website',
-		'og:site_name': 'Tabula',
+		'og:site_name': 'Табула',
 		'og:locale': 'uk_UA',
 		'og:title': 'T',
 		'og:description': 'D',

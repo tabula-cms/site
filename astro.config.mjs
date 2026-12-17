@@ -4,7 +4,7 @@ import { fileURLToPath } from 'node:url';
 import { defineConfig } from 'astro/config';
 import starlight from '@astrojs/starlight';
 import sitemap from '@astrojs/sitemap';
-import { offer } from './src/config/offer.mjs';
+import { offer, exampleIsSeparate } from './src/config/offer.mjs';
 import { guideMarkdown } from './src/lib/guide-markdown.mjs';
 import { buildGuideSidebar } from './src/lib/guide-sidebar.mjs';
 import { buildGuideStructure, readGuideFiles } from './src/lib/guide-structure.mjs';
@@ -71,10 +71,16 @@ export default defineConfig({
 				page !== slashless &&
 				!redirected.includes(page) &&
 				(offer.demoOpen || !/\/sprobuvaty\/$/.test(page)) &&
-				!/\/zaiavka\/(?:diakuiemo|pomylka)\//.test(page),
+				!/\/zaiavka\/(?:diakuiemo|pomylka)\//.test(page) &&
+				// robots.txt and llms.txt are files for crawlers, not pages.
+				!/\/(?:robots|llms)\.txt$/.test(page) &&
+				// The earlier editions of the contract and the orphaned «Демо-сайт» are noindex (src/pages/dohovir/[edition].astro, [slug].astro).
+				!/\/dohovir\/\d{4}-\d{2}-\d{2}\/$/.test(page) &&
+				(exampleIsSeparate() || !/\/demo\/$/.test(page)),
 		}),
 		starlight({
-			title: 'Tabula',
+			// The brand as the mark spells it (owner, 2026-12-17: one name in titles and previews; «Tabula» stays the other name).
+			title: 'Табула',
 			// Single locale: the site is Ukrainian. Developer docs (/dev/) are English; their
 			// <html lang> comes from a per-page `lang` frontmatter field via src/routeData.ts
 			// (Starlight's own locale routing can't do this without an /en/ tree — see

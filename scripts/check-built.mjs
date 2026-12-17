@@ -71,9 +71,9 @@ export const FORBIDDEN_PHRASES = [
 	'чотиритижнев',
 ];
 // Allowed only in the law page's sentence about МОН's letter (decision 8) and, since spec 84, in «Як це працює»'s card
-// «Сайт на іншій системі (наприклад, uCoz, …)».
+// «Сайт на іншій системі (наприклад, uCoz, …)», and (2026-12-17) the page about moving a site off uCoz.
 export const UCOZ_PAGE = 'zakon-i-sait-shkoly';
-export const UCOZ_PAGES = [UCOZ_PAGE, 'yak-tse-pratsiuie'];
+export const UCOZ_PAGES = [UCOZ_PAGE, 'yak-tse-pratsiuie', 'perenesty-sait-z-ucoz'];
 // Decision 8: a page whose text matches this must say «станом на».
 export const LAW_PATTERN = /Закон|постанов|Prozorro|КЕКВ|ДК 021/;
 
@@ -368,7 +368,8 @@ export function checkNoDocsLinks(html, origin = SITE_ORIGIN, base = process.env.
  * Own pages the footer does not link (footer-and-audience-pages spec): «Демо-сайт» and «Подати заявку» are on the
  * home's first screen and in the header. Each must still be linked from some product page (checked in main()).
  */
-export const FOOTER_EXEMPT = ['demo', 'zaiavka', 'dohovir'];
+// The search pages of 2026-12-17 (uCoz, садочок, зразки) are linked from the pages they extend, not from the footer.
+export const FOOTER_EXEMPT = ['demo', 'zaiavka', 'dohovir', 'perenesty-sait-z-ucoz', 'sait-dlia-sadochka', 'zrazky-dokumentiv'];
 
 /**
  * Every product page is linked from the product footer, so none can be orphaned: `slugs` are the own pages'
@@ -692,7 +693,7 @@ export function checkCanonicalOg(html, { url, exists = () => true }) {
 		if (values.length !== 1 || !values[0]) problems.push(`${values.length} «${key}» meta tags (or empty), expected exactly 1`);
 		return values[0];
 	};
-	const want = { 'og:type': 'website', 'og:site_name': 'Tabula', 'og:locale': 'uk_UA', 'twitter:card': 'summary_large_image', 'og:image:width': '1200', 'og:image:height': '630' };
+	const want = { 'og:type': 'website', 'og:site_name': 'Табула', 'og:locale': 'uk_UA', 'twitter:card': 'summary_large_image', 'og:image:width': '1200', 'og:image:height': '630' };
 	for (const [key, value] of Object.entries(want)) {
 		if (one(key) !== value) problems.push(`${key} is not «${value}»`);
 	}
@@ -808,6 +809,8 @@ export function checkProductScripts(html, readSrc = () => null, { allowTry = fal
 	const re = /<script\b([^>]*)>([\s\S]*?)<\/script>/gi;
 	let m;
 	while ((m = re.exec(html))) {
+		// Structured data (src/lib/structured-data.mjs) is data, not code: checked by checkStructuredData().
+		if (/\btype="application\/ld\+json"/i.test(m[1])) continue;
 		const src = m[1].match(/\bsrc="([^"]*)"/i);
 		// The request form's widget (story 78, W2): Cloudflare's script, on the page «Подати заявку» only.
 		if (allowTurnstile && src && src[1] === TURNSTILE_SRC) continue;
@@ -817,6 +820,84 @@ export function checkProductScripts(html, readSrc = () => null, { allowTry = fal
 			problems.push(`a script that is neither the tabs nor the header bundle: ${src ? src[1] : code.slice(0, 40)}`);
 		}
 	}
+	return problems;
+}
+
+/** The JSON-LD documents of a page, parsed; a block that does not parse is `{ error }`. */
+export function structuredDataOf(html) {
+	return [...html.matchAll(/<script\b[^>]*\btype="application\/ld\+json"[^>]*>([\s\S]*?)<\/script>/gi)].map((m) => {
+		try {
+			return JSON.parse(m[1]);
+		} catch (e) {
+			return { error: e.message };
+		}
+	});
+}
+
+/**
+ * Structured data (SEO, issue «SEO + GEO»): every JSON-LD block parses; the home names the organisation, the site, the
+ * service at `offer.priceYearUah` and the FAQ with exactly the questions the page shows; «Ціна й оплата» the service at
+ * that price; «Закон і сайт школи» an article dated `checkedOnFor()`. `page` is `home`, a slug, or null.
+ */
+export function checkStructuredData(html, { page = null, priceYearUah = offer.priceYearUah, freeUntil = offer.pilotUntil, lawDate = checkedOnFor(LAW_PAGE_SLUG) } = {}) {
+	const problems = [];
+	const docs = structuredDataOf(html);
+	const nodes = [];
+	for (const doc of docs) {
+		if (doc.error) problems.push(`a JSON-LD block that does not parse: ${doc.error}`);
+		else if (doc["@context"] !== "https://schema.org") problems.push("a JSON-LD block without the schema.org context");
+		else nodes.push(...(doc["@graph"] ?? [doc]));
+	}
+	const ofType = (type) => nodes.filter((n) => n["@type"] === type);
+	const wantService = () => {
+		const service = ofType("Service")[0];
+		if (!service) return problems.push("no Service in the structured data");
+		const offers = [service.offers ?? []].flat();
+		if (!offers.some((o) => o.price === priceYearUah && o.priceCurrency === "UAH")) {
+			problems.push(`no Service offer at ${priceYearUah} UAH (has ${offers.map((o) => `${o.price} ${o.priceCurrency}`).join(", ") || "none"})`);
+		}
+		if (!offers.some((o) => o.price === 0 && o.validThrough === freeUntil)) problems.push(`no free Service offer valid through ${freeUntil}`);
+	};
+	if (page === "home") {
+		for (const type of ["Organization", "WebSite"]) if (ofType(type).length !== 1) problems.push(`${ofType(type).length} ${type} nodes, expected 1`);
+		wantService();
+		const faq = ofType("FAQPage")[0];
+		const shown = [...(html.match(/<section id="faq"[\s\S]*?<\/section>/)?.[0] ?? "").matchAll(/<summary>([\s\S]*?)<span/g)].map((m) => htmlText(m[1]));
+		// htmlText() folds no-break spaces; fold the data the same way before comparing.
+		const named = (faq?.mainEntity ?? []).map((q) => htmlText(q.name));
+		if (!faq) problems.push("no FAQPage in the structured data");
+		else if (JSON.stringify(named) !== JSON.stringify(shown)) problems.push(`the FAQPage questions differ from the page: ${JSON.stringify(named)} vs ${JSON.stringify(shown)}`);
+		else if (faq.mainEntity.some((q) => !q.acceptedAnswer?.text || /<|&[a-z#0-9]+;/i.test(q.acceptedAnswer.text))) problems.push("a FAQPage answer that is empty or still has HTML in it");
+		// A «read more» link label left at the end of an answer reads as a cut sentence when quoted.
+		for (const q of faq?.mainEntity ?? []) if (!/[.!?»)]$/.test(q.acceptedAnswer?.text ?? ".")) problems.push(`the FAQPage answer to «${q.name}» does not end with a full sentence`);
+	}
+	if (page === "khostynh-i-tsina") wantService();
+	if (page === LAW_PAGE_SLUG) {
+		const article = ofType("Article")[0];
+		if (!article) problems.push("no Article in the structured data");
+		else if (article.dateModified !== lawDate) problems.push(`the Article dateModified is ${article.dateModified}, expected ${lawDate}`);
+	}
+	return problems;
+}
+
+/** robots.txt: present, reads the whole site, names the sitemap at the site's own address. */
+export function checkRobots(text, sitemapUrl) {
+	if (text === null) return ["robots.txt is not built"];
+	const problems = [];
+	if (!/^User-agent: \*$/m.test(text)) problems.push("robots.txt has no group for every crawler");
+	if (/^Disallow: \/\s*$/m.test(text)) problems.push("robots.txt disallows the whole site");
+	if (!text.includes(`Sitemap: ${sitemapUrl}`)) problems.push(`robots.txt does not name the sitemap ${sitemapUrl}`);
+	return problems;
+}
+
+/** llms.txt: present, starts with the brand, says the price and the free date as offer.mjs has them. */
+export function checkLlms(text, { price = formatGrn(offer.priceYearUah), until = formatDateLongYear(offer.pilotUntil) } = {}) {
+	if (text === null) return ["llms.txt is not built"];
+	const problems = [];
+	if (!text.startsWith("# Табула (Tabula)\n")) problems.push("llms.txt does not start with «# Табула (Tabula)»");
+	if (!text.includes(price)) problems.push(`llms.txt does not say the price «${price}»`);
+	if (!text.includes(until)) problems.push(`llms.txt does not say the free date «${until}»`);
+	problems.push(...checkClosedService(text).map((p) => `llms.txt: ${p}`));
 	return problems;
 }
 
@@ -1346,6 +1427,8 @@ function main() {
 					base,
 				})) fail(`dist/${rel}`, problem);
 			const pageUrl = `${SITE_ORIGIN}${base.replace(/\/$/, '')}/${rel.replace(/index\.html$/, '').split(path.sep).join('/')}`;
+			const sdPage = rel === "index.html" ? "home" : rel === path.join(first, "index.html") ? first : null;
+			for (const problem of checkStructuredData(html, { page: sdPage })) fail(`dist/${rel}`, problem);
 			for (const problem of checkCanonicalOg(html, { url: pageUrl, exists: (url) => builtFileExists(distDir, base, rel, new URL(url).pathname) })) fail(`dist/${rel}`, problem);
 			for (const problem of checkGuideClips(html, (url) => builtFileExists(distDir, base, rel, url))) fail(`dist/${rel}`, problem);
 		} else {
@@ -1386,6 +1469,12 @@ function main() {
 	for (const file of readdirSync(distDir).filter((name) => /^sitemap.*\.xml$/.test(name))) {
 		for (const problem of checkSitemapResults(readFileSync(path.join(distDir, file), 'utf8'))) fail(`dist/${file}`, problem);
 	}
+
+	// robots.txt and llms.txt (SEO + GEO): built from offer.mjs, at the site's root.
+	const readRoot = (name) => (existsSync(path.join(distDir, name)) ? readFileSync(path.join(distDir, name), "utf8") : null);
+	const siteRoot = `${SITE_ORIGIN}${base.replace(/\/$/, "")}/`;
+	for (const problem of checkRobots(readRoot("robots.txt"), `${siteRoot}sitemap-index.xml`)) fail("dist/robots.txt", problem);
+	for (const problem of checkLlms(readRoot("llms.txt"))) fail("dist/llms.txt", problem);
 
 	// The editions of the contract: the earlier ones kept, the current one at its own address too.
 	const contractFile = path.join(distDir, 'dohovir', 'index.html');

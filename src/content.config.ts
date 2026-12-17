@@ -22,6 +22,8 @@ export const collections = {
 	pages: defineCollection({
 		loader: glob({ pattern: '*.{md,mdx}', base: './src/content/pages' }),
 		// Spec 83: `hero` names the page's hero in src/config/audience.mjs (the role pages and «Ціна й оплата»).
-		schema: z.object({ title: z.string(), description: z.string(), hero: z.string().optional() }),
+		// `seoTitle`: the page's <title> when it should say more than the H1 (the words people search for); without it the
+		// <title> is «{title} — Табула». See CLAUDE.md «Search and AI search».
+		schema: z.object({ title: z.string(), description: z.string(), hero: z.string().optional(), seoTitle: z.string().optional() }),
 	}),
 };

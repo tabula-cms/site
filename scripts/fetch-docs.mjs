@@ -25,6 +25,7 @@ import {
 	PUBLISHED_FOLDERS,
 	buildPageFrontmatter,
 	computeOrder,
+	extractDescription,
 	extractTitle,
 	githubEditUrl,
 	insertClips,
@@ -265,6 +266,8 @@ function importPage({ sourceFolderDir, outDir, folder, fileName, ref, order, fil
 	const pageOrder = fileName === 'README.md' ? 0 : order.get(fileName);
 	const frontmatter = buildPageFrontmatter({
 		title: title ?? fileName,
+		// The meta description search shows: the page's own first paragraph or first steps (the text is not changed).
+		description: extractDescription(bodyAfterBackLink),
 		lang: folder === 'dev' ? 'en' : undefined,
 		order: pageOrder,
 		editUrl: githubEditUrl(ref, folder, fileName),

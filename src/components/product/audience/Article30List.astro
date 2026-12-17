@@ -1,0 +1,10 @@
+---
+// «Закон і сайт школи»: the items of article 30 as one open numbered list, right under the section's first paragraph (the
+// detailed table with «Кого стосується» and «Коли оновлювати» follows in closed groups). A whole list a reader, a search
+// engine or an AI answer can quote at once; the items and their scope come from src/data/article30.mjs, never retyped.
+import { ARTICLE30 } from '../../../data/article30.mjs';
+---
+
+<ol class="law-list">
+	{ARTICLE30.map((row) => <li>{row.applies === 'усі' ? row.item : `${row.item} — ${row.applies}`}</li>)}
+</ol>

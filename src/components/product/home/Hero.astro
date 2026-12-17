@@ -14,6 +14,8 @@ const base = import.meta.env.BASE_URL;
 const root = base.endsWith('/') ? base : `${base}/`;
 // The demo site when it exists, else its «У розробці» page.
 const exampleHref = demoHref(root);
+// A kind that has a page of its own links to it (the search pages of 2026-12-17).
+const KIND_PAGES: Record<string, string> = { Садочки: `${root}sait-dlia-sadochka/` };
 // Once the demo is public (offer.demoOpen) «Спробувати демо» is the primary button, «Подати заявку» the secondary one and
 // the example site a quiet link under them, shown only when it is a site of its own (exampleIsSeparate: a read-only
 // demo site); until the demo is public it is linked from nowhere.
@@ -119,7 +121,7 @@ const example = exampleIsSeparate();
 		<div class="hero__kinds">
 			<p class="hero__kinds-label">Для кого</p>
 			<ul>
-				{heroKinds.map((kind) => <li>{kind}</li>)}
+				{heroKinds.map((kind) => <li>{KIND_PAGES[kind] ? <a href={KIND_PAGES[kind]}>{kind}</a> : kind}</li>)}
 			</ul>
 		</div>
 	</div>
