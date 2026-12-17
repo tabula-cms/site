@@ -862,3 +862,21 @@ test('checkBuiltCss: the old brand faces and Google Fonts fail, Fixel passes', (
 	assert.ok(checkBuiltCss("body{font-family:Manrope}").length > 0);
 	assert.ok(checkBuiltCss("@import url('https://fonts.googleapis.com/css2')").some((p) => p.includes('Google Fonts')));
 });
+
+test('checkWebAnalytics: one Cloudflare beacon with the token on the live site, none elsewhere', async () => {
+	const { checkWebAnalytics } = await import('../scripts/check-built.mjs');
+	const { offer, webAnalyticsOn, WEB_ANALYTICS_SRC } = await import('../src/config/offer.mjs');
+	const beacon = `<script type="module" src="${WEB_ANALYTICS_SRC}" data-cf-beacon="{&quot;token&quot;:&quot;${offer.webAnalyticsToken}&quot;}"></script>`;
+	const page = (head) => `<html><head>${head}</head><body><p>x</p></body></html>`;
+	assert.deepEqual(checkWebAnalytics(page(beacon), { on: true }), []);
+	assert.deepEqual(checkWebAnalytics(page(''), { on: false }), []);
+	assert.equal(checkWebAnalytics(page(''), { on: true }).length, 1);
+	assert.equal(checkWebAnalytics(page(beacon), { on: false }).length, 1);
+	assert.equal(checkWebAnalytics(page(beacon + beacon), { on: true }).length, 1);
+	assert.equal(checkWebAnalytics(page(beacon.replace(offer.webAnalyticsToken, 'x')), { on: true }).length, 1);
+	assert.equal(checkWebAnalytics(`<html><head></head><body>${beacon}</body></html>`, { on: true }).length, 1);
+	// Only the live site carries it.
+	assert.equal(webAnalyticsOn('https://tabula.org.ua'), true);
+	assert.equal(webAnalyticsOn('https://tabula-cms.github.io'), false);
+	assert.equal(webAnalyticsOn('https://tabula.org.ua', { TABULA_WEB_ANALYTICS: '0' }), false);
+});

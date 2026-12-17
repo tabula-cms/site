@@ -4,6 +4,7 @@
 // (src/styles/fonts.css) are `font-display: optional`, which only works when the files are preloaded: used from
 // the first paint or not at all, so the text never jumps when a font arrives.
 import Default from '@astrojs/starlight/components/Head.astro';
+import WebAnalytics from './WebAnalytics.astro';
 import fixelDisplay from '../assets/fonts/fixel/FixelDisplay-Variable.woff2?url';
 import fixelText from '../assets/fonts/fixel/FixelText-Variable.woff2?url';
 const preloadFonts = [fixelDisplay, fixelText];
@@ -15,3 +16,4 @@ const root = import.meta.env.BASE_URL.replace(/\/?$/, '/');
 {preloadFonts.map((href) => <link rel="preload" as="font" type="font/woff2" href={href} crossorigin />)}
 <link rel="icon" href={`${root}favicon.ico`} sizes="32x32" />
 <link rel="apple-touch-icon" href={`${root}apple-touch-icon.png`} />
+<WebAnalytics />

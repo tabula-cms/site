@@ -37,6 +37,9 @@ export const offer = Object.freeze({
 	// Decision 24 and story 80, decision 13: the public address for requests and support, the one every
 	// product page shows.
 	supportEmail: 'support@tabula.org.ua',
+	// Cloudflare Web Analytics (owner, 2026-12-17): the public site token of tabula.org.ua (it stands in every page's source).
+	// No cookies, no local storage; what it sees is `personalni-dani.mdx` `#statystyka`. Built only into the live site: see webAnalyticsOn().
+	webAnalyticsToken: '5dbf7ad4995f48f384812682784dd857',
 	// Story 80, decision 13: 'testing' while the assistant is not on for schools (every place that
 	// shows it carries the «Випробовуємо» chip); 'on' drops the chips and the FAQ entry
 	// «Коли запрацює ШІ-помічник?».
@@ -470,6 +473,19 @@ export const DEMO_ROLES = Object.freeze(['Учитель', 'Директор', '
 /** Story 82, decision 30: the heading of «Спробувати» — «на прикладі ліцею» while the school is the one kind. */
 export function demoHeading(kinds = offer.demoKinds) {
 	return kinds.length === 1 && kinds[0] === 'school' ? 'Спробуйте Tabula на прикладі ліцею' : 'Спробуйте Tabula';
+}
+
+// Cloudflare's beacon, the one third-party script every page of the live site loads.
+export const WEB_ANALYTICS_SRC = 'https://static.cloudflareinsights.com/beacon.min.js';
+export const WEB_ANALYTICS_HOST = 'tabula.org.ua';
+
+/**
+ * Whether a build carries the analytics beacon: only the live site (`site` on tabula.org.ua), so previews and the
+ * GitHub Pages project address do not count; `TABULA_WEB_ANALYTICS=0` switches it off.
+ */
+export function webAnalyticsOn(site, env = process.env) {
+	if (env.TABULA_WEB_ANALYTICS === '0' || !site) return false;
+	return new URL(String(site)).host === WEB_ANALYTICS_HOST;
 }
 
 // The request form (story 78, W2) is on the page only when requests are open AND the Turnstile site key is set:
