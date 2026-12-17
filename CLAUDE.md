@@ -511,6 +511,14 @@ happens in each workflow, not in the composite action. Both checkouts pass
   `<summary>`s; the price page; the law page's date), `checkRobots`, `checkLlms` (the brand, the price, the free date, the closed-service
   words); `checkProductScripts` skips JSON-LD (data, not code). No `lastmod` in the sitemap on purpose: CI checks out one commit, so a
   page's real date is unknown, and a wrong `lastmod` teaches Google to ignore it.
+- Visit statistics (owner, 2026-12-17): Cloudflare Web Analytics, the one third-party script of the live site. `src/components/WebAnalytics.astro`
+  puts Cloudflare's `beacon.min.js` with `offer.webAnalyticsToken` (the public site token) in the <head> of every product page (`Product.astro`)
+  and guide page (`Head.astro`), only when `webAnalyticsOn(site)`: `site` on tabula.org.ua and not `TABULA_WEB_ANALYTICS=0`, so the GitHub
+  Pages project address and previews carry none. The site is served by GitHub, not through Cloudflare's proxy, so the dashboard's «Automatic
+  setup» counted nothing: the site in Cloudflare is set to «Enable with JS Snippet installation». No cookies, no local storage;
+  `personalni-dani.mdx` `#statystyka` says what it sees and its legal ground, and lists it among the recipients. `check-built`'s
+  `checkWebAnalytics` holds exactly one beacon with the token in <head> on every page of a live build and none on any other build;
+  `checkProductScripts` lets that one `src` through.
 - `astro.config.mjs` configures `@astrojs/sitemap` itself with a filter, because the integration lists the home twice (`…/site` and `…/site/`) when `base` has no trailing slash; Starlight only adds its own copy when none is configured.
 - Product-page checks: `check-built.mjs` treats a built page (the home and the thirteen reading pages) whose `<html>` has `data-product-page` as a product page (the header held exactly by `checkProductHeader`: the four «Для кого» links, six anchors, the button's href = `requestHref` and «Спробувати» only while `demoOpen`, the panel's list; on the home also `checkHeroButtons`, `checkHomeRoles`, `checkAssistantMore`; no Starlight chrome, forbidden phrases, ʼ, no-break spaces before ₴/«року»/«грн» and inside dates on the raw text, «ШІ-помічник»
   spelling, the chip while `assistantStatus` is `testing`, a law word only with a link to `zakon-i-sait-shkoly/`); on every built page

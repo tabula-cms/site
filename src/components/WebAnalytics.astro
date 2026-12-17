@@ -1,0 +1,8 @@
+---
+// Cloudflare Web Analytics (owner, 2026-12-17): the beacon in <head>, on the product pages (src/layouts/Product.astro) and the
+// guide (src/components/Head.astro). Live site only (webAnalyticsOn). No cookies; personalni-dani.mdx #statystyka describes it.
+import { offer, webAnalyticsOn, WEB_ANALYTICS_SRC } from '../config/offer.mjs';
+const on = webAnalyticsOn(Astro.site);
+---
+
+{on && <script type="module" is:inline src={WEB_ANALYTICS_SRC} data-cf-beacon={JSON.stringify({ token: offer.webAnalyticsToken })} />}

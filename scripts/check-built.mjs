@@ -46,7 +46,7 @@
 import { existsSync, readFileSync, readdirSync } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
-import { offer, requestFormOpen, exampleIsSeparate, footerLine, formatDate, formatDateLongYear, formatGrn, checkedOnFor, SERVICE_SLUGS } from '../src/config/offer.mjs';
+import { offer, webAnalyticsOn, WEB_ANALYTICS_SRC, requestFormOpen, exampleIsSeparate, footerLine, formatDate, formatDateLongYear, formatGrn, checkedOnFor, SERVICE_SLUGS } from '../src/config/offer.mjs';
 import { refNumbers } from '../src/lib/refs.mjs';
 import { CLIP_CREDIT_TEXT, CLIP_LICENCE_URL } from './lib/docs-transform.mjs';
 import { buildGuideStructure, guideHref, readGuideFiles } from '../src/lib/guide-structure.mjs';
@@ -812,6 +812,8 @@ export function checkProductScripts(html, readSrc = () => null, { allowTry = fal
 		// Structured data (src/lib/structured-data.mjs) is data, not code: checked by checkStructuredData().
 		if (/\btype="application\/ld\+json"/i.test(m[1])) continue;
 		const src = m[1].match(/\bsrc="([^"]*)"/i);
+		// Cloudflare Web Analytics, the live site's one third-party script: held by checkWebAnalytics().
+		if (src && src[1] === WEB_ANALYTICS_SRC) continue;
 		// The request form's widget (story 78, W2): Cloudflare's script, on the page «Подати заявку» only.
 		if (allowTurnstile && src && src[1] === TURNSTILE_SRC) continue;
 		const code = src ? readSrc(src[1]) : m[2];
@@ -1256,6 +1258,22 @@ export function checkEveryPage(html) {
 	return problems;
 }
 
+/**
+ * Cloudflare Web Analytics on a built page: on the live site exactly one beacon with the site's token, in <head>;
+ * on any other build none.
+ */
+export function checkWebAnalytics(html, { on = webAnalyticsOn(SITE_ORIGIN) } = {}) {
+	const tags = [...html.matchAll(/<script\b[^>]*\bsrc="https:\/\/static\.cloudflareinsights\.com\/[^"]*"[^>]*>/gi)].map((m) => m[0]);
+	if (!on) return tags.length ? ['the analytics beacon on a build that is not the live site'] : [];
+	if (tags.length !== 1) return [`${tags.length} analytics beacons, expected 1`];
+	const problems = [];
+	if (!tags[0].includes(`src="${WEB_ANALYTICS_SRC}"`)) problems.push('the analytics beacon is not Cloudflare\'s beacon.min.js');
+	if (!tags[0].includes(offer.webAnalyticsToken)) problems.push('the analytics beacon has another token');
+	const head = html.split(/<\/head>/i)[0];
+	if (!head.includes(tags[0])) problems.push('the analytics beacon is outside <head>');
+	return problems;
+}
+
 /** The demo's address in a page: `127.0.0.1` or `localhost` (text, attributes, image alts). */
 export function checkDemoAddress(html) {
 	return /127\.0\.0\.1|localhost/i.test(html) ? ['the demo address (127.0.0.1 / localhost) is in the page'] : [];
@@ -1452,6 +1470,7 @@ function main() {
 		}
 		for (const problem of checkFooterLine(html, footerLine)) fail(`dist/${rel}`, problem);
 		for (const problem of checkEveryPage(html)) fail(`dist/${rel}`, problem);
+		for (const problem of checkWebAnalytics(html)) fail(`dist/${rel}`, problem);
 		for (const problem of checkPlaceholders(html)) fail(`dist/${rel}`, problem);
 		if (!IMPORTED_DIRS.has(first)) {
 			for (const problem of checkDemoAddress(html)) fail(`dist/${rel}`, problem);
