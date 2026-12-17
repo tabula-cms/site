@@ -495,7 +495,8 @@ happens in each workflow, not in the composite action. Both checkouts pass
   pure, tested): `Product.astro` takes `structuredData` (schema.org nodes) and renders one `<script type="application/ld+json" is:inline>`
   in `<head>`; the home has Organization, WebSite and Service (one `SERVICE_DESCRIPTION`, the audience from `heroKinds`, two Offers: 0 UAH
   `validThrough` `pilotUntil`, then `priceYearUah` UAH a year `validFrom` the next day, `valueAddedTaxIncluded: false`, as the price card says «без ПДВ»); «Ціна й оплата» Organization and Service; «Закон і сайт школи» Organization and an Article whose
-  `dateModified` is `checkedOnFor()`; the home's FAQ (`Faq.astro`) is data (`items`, each paragraph HTML from our own values),
+  headline is the page's `seoTitle` and whose `dateModified` is `checkedOnFor()` as the start of that day in Kyiv with its offset (`kyivDayStart`: Google's
+  Rich Results Test flags a bare date); the home's FAQ (`Faq.astro`) is data (`items`, each paragraph HTML from our own values),
   rendered both as the `<details>` and as a FAQPage block, so the two never drift; a «read more» link is the item's `more`, shown on the page
   only, so a FAQPage answer never ends with a bare link label (`checkStructuredData` wants every answer to end with a full sentence).
   The law page's Article has the share picture as its `image`. Out of search (`noindex, follow`, out of the sitemap): the earlier editions of the

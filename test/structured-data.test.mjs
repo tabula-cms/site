@@ -4,6 +4,7 @@ import assert from 'node:assert/strict';
 import {
 	BRAND,
 	articleNode,
+	kyivDayStart,
 	faqNode,
 	htmlToText,
 	jsonLd,
@@ -110,6 +111,14 @@ test('checkStructuredData: the law page is dated by its check', () => {
 	assert.deepEqual(checkStructuredData(ld([a]), { page: 'zakon-i-sait-shkoly' }), []);
 	const old = articleNode(root, { url: root, headline: 'h', description: 'd', dateModified: '2020-01-01' });
 	assert.equal(checkStructuredData(ld([old]), { page: 'zakon-i-sait-shkoly' }).length, 1);
+	// A bare day has no time zone: Google flags it.
+	assert.equal(checkStructuredData(ld([{ ...a, dateModified: date }]), { page: 'zakon-i-sait-shkoly' }).length, 1);
+});
+
+test('kyivDayStart: the start of the day in Kyiv with its offset', () => {
+	assert.equal(kyivDayStart('2026-11-10'), '2026-11-10T00:00:00+02:00');
+	assert.equal(kyivDayStart('2026-07-01'), '2026-07-01T00:00:00+03:00');
+	assert.equal(kyivDayStart('2026-07-01T10:00:00+03:00'), '2026-07-01T10:00:00+03:00');
 });
 
 test('JSON-LD is not counted as a script of the page', () => {

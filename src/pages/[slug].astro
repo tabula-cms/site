@@ -41,7 +41,7 @@ const structuredData =
 				serviceNode(site, { priceYearUah: offer.priceYearUah, pricePage: pageUrl, kinds: heroKinds, freeUntil: offer.pilotUntil, paidFrom: nextDay(offer.pilotUntil) }),
 			]
 		: entry.id === 'zakon-i-sait-shkoly'
-			? [organizationNode(site, offer), articleNode(site, { url: pageUrl, headline: title, description, dateModified: checkedOnFor(entry.id), image: articleImage })]
+			? [organizationNode(site, offer), articleNode(site, { url: pageUrl, headline: entry.data.seoTitle ?? title, description, dateModified: checkedOnFor(entry.id), image: articleImage })]
 			: [];
 ---
 
