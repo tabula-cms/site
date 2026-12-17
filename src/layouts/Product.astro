@@ -11,6 +11,7 @@ import { shots } from '../components/product/shots';
 import Header from '../components/product/Header.astro';
 import Footer from '../components/product/Footer.astro';
 import PreFooterCta from '../components/product/PreFooterCta.astro';
+import { jsonLd } from '../lib/structured-data.mjs';
 // The two Fixel files (headings, text): preloaded, and `font-display: optional` in src/styles/fonts.css, so they are either
 // there for the first paint or never swap in (no layout shift from a late font).
 import fixelDisplay from '../assets/fonts/fixel/FixelDisplay-Variable.woff2?url';
@@ -24,17 +25,21 @@ interface Props {
 	help?: boolean;
 	// Spec 83 §9: the band above the footer; off on the request form only.
 	cta?: boolean;
+	// Schema.org nodes for this page (src/lib/structured-data.mjs), rendered as one JSON-LD <script> in <head>.
+	structuredData?: object[];
+	// The share picture and its alt text, when the page has its own (default: the hero laptop).
+	ogImage?: { src: ImageMetadata; alt: string };
 }
-const { title, description, home = false, help = false, cta = true } = Astro.props;
+const { title, description, home = false, help = false, cta = true, structuredData = [], ogImage: ogOwn } = Astro.props;
 const base = import.meta.env.BASE_URL;
 const root = base.endsWith('/') ? base : `${base}/`;
 // Canonical address and Open Graph (issue #71): the page's absolute URL (`Astro.url.pathname` already has `base`).
 // The share picture is the hero laptop's screenshot cropped to 1200×630 (JPEG, the safest format for link previews);
 // it is built here, linked only from <head>, so no page loads it.
 const pageUrl = new URL(Astro.url.pathname, Astro.site).href;
-const ogImage = await getImage({ src: shots.tplPanorama, width: 1200, height: 630, fit: 'cover', format: 'jpg', quality: 80 });
+const ogImage = await getImage({ src: ogOwn?.src ?? shots.tplPanorama, width: 1200, height: 630, fit: 'cover', ...(ogOwn ? { position: 'top' } : {}), format: 'jpg', quality: 80 });
 const ogImageUrl = new URL(ogImage.src, Astro.site).href;
-const ogImageAlt = 'Демонстраційний сайт ліцею в шаблоні «Панорама» на ноутбуці';
+const ogImageAlt = ogOwn?.alt ?? 'Демонстраційний сайт ліцею в шаблоні «Панорама» на ноутбуці';
 ---
 
 <!doctype html>
@@ -46,7 +51,7 @@ const ogImageAlt = 'Демонстраційний сайт ліцею в шаб
 		{description && <meta name="description" content={description} />}
 		<link rel="canonical" href={pageUrl} />
 		<meta property="og:type" content="website" />
-		<meta property="og:site_name" content="Tabula" />
+		<meta property="og:site_name" content="Табула" />
 		<meta property="og:locale" content="uk_UA" />
 		<meta property="og:title" content={title} />
 		{description && <meta property="og:description" content={description} />}
@@ -60,6 +65,7 @@ const ogImageAlt = 'Демонстраційний сайт ліцею в шаб
 		<link rel="icon" type="image/svg+xml" href={`${root}favicon.svg`} />
 		<link rel="apple-touch-icon" href={`${root}apple-touch-icon.png`} />
 		{preloadFonts.map((href) => <link rel="preload" as="font" type="font/woff2" href={href} crossorigin />)}
+		{structuredData.length > 0 && <script type="application/ld+json" is:inline set:html={jsonLd(structuredData)} />}
 		<slot name="head" />
 	</head>
 	<body>

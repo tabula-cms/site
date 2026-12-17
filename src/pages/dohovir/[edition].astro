@@ -20,6 +20,8 @@ const { Content, frontmatter } = file;
 ---
 
 <ProductPage title={`${frontmatter.title} (редакція від ${formatDateLongYear(edition)})`} description={frontmatter.description}>
+	<!-- An earlier edition stays on the site (п. 10.3) but out of search: its text nearly repeats /dohovir/, which search should show. -->
+	<meta slot="head" name="robots" content="noindex, follow" />
 	<Typo>
 		<Content />
 	</Typo>

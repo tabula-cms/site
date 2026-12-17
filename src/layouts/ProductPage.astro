@@ -3,16 +3,19 @@
 // one narrow column with the page's single <h1>, then the page's text. No reveal effects here, only
 // the header's behaviour from Product.astro.
 import Product from './Product.astro';
+import { pageTitle } from '../lib/structured-data.mjs';
 
 interface Props {
 	title: string;
 	description: string;
 	cta?: boolean;
+	structuredData?: object[];
+	seoTitle?: string;
 }
-const { title, description, cta = true } = Astro.props;
+const { title, description, cta = true, structuredData = [], seoTitle } = Astro.props;
 ---
 
-<Product title={`${title} — Tabula`} description={description} cta={cta}>
+<Product title={pageTitle(title, seoTitle)} description={description} cta={cta} structuredData={structuredData}>
 	<slot name="head" slot="head" />
 	<article class="reading">
 		<h1>{title}</h1>

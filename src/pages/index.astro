@@ -21,6 +21,8 @@ import Authors from '../components/product/home/Authors.astro';
 import Faq from '../components/product/home/Faq.astro';
 import Request from '../components/product/home/Request.astro';
 import { shots, HERO } from '../components/product/shots';
+import { offer, formatDateLongYear, heroKinds, nextDay } from '../config/offer.mjs';
+import { organizationNode, rootUrl, serviceNode, websiteNode } from '../lib/structured-data.mjs';
 
 // The LCP image: the hero's laptop. Same widths, sizes and quality as Hero.astro's <img>, so the
 // preload fetches the very file the page then uses.
@@ -30,11 +32,27 @@ const hero = await getImage({
 	format: 'webp',
 	quality: HERO.quality,
 });
+// ≤ 160 characters, so search shows it whole; the free date first-hand from offer.mjs.
+const description = `Сайт для школи, садочка чи коледжу разом із сервером, адресою й підтримкою. Розділи за статтею 30 уже створені. Безкоштовно до ${formatDateLongYear(offer.pilotUntil)}.`;
+// Structured data (src/lib/structured-data.mjs): who provides the service, the site, the service and its price.
+const site = rootUrl(Astro.site, import.meta.env.BASE_URL);
+const structuredData = [
+	organizationNode(site, offer),
+	websiteNode(site),
+	serviceNode(site, {
+		priceYearUah: offer.priceYearUah,
+		pricePage: `${site}khostynh-i-tsina/`,
+		kinds: heroKinds,
+		freeUntil: offer.pilotUntil,
+		paidFrom: nextDay(offer.pilotUntil),
+	}),
+];
 ---
 
 <Product
-	title="Tabula — готовий сайт для школи, садочка чи коледжу"
-	description="Tabula: сайт закладу освіти разом із сервером, адресою й допомогою за одну ціну. Готові розділи за статтею 30, меню з телефона й документи з КЕП. Безкоштовний пілот."
+	title="Табула (Tabula) — готовий сайт для школи, садочка чи коледжу"
+	description={description}
+	structuredData={structuredData}
 	home
 	cta={false}
 >

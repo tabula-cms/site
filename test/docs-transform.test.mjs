@@ -539,3 +539,33 @@ test('insertClips: one clip may be marked on several pages; each marker of a pag
 	assert.deepEqual(result.shown, ['nalashtuvannia-vyhliad', 'novyny-napysaty']);
 	assert.equal(CLIP_CREDIT_TEXT, 'Музика: «Easy Lemon» — Kevin MacLeod (incompetech.com), ліцензія Creative Commons Attribution 4.0. Трек скорочено й приглушено.');
 });
+
+const { extractDescription, buildPageFrontmatter: buildFm } = await import('../scripts/lib/docs-transform.mjs');
+test('extractDescription: takes the first plain paragraph of the lead, links and emphasis as text', () => {
+	assert.equal(extractDescription('\nТут **усе** про [новини](novyny.md) сайту.\n\n## Далі\n\nІнше.'), 'Тут усе про новини сайту.');
+	assert.equal(extractDescription('\nКороткі статті:\n\n- [a](a.md)\n\nПро новини.'), 'Про новини.');
+});
+test('extractDescription: skips the role note, «Де знайти», images and markers, then falls back to the steps', () => {
+	const body = '\n*Може адміністратор.*\n\n**Де знайти:** меню.\n\n<!-- video: x -->\n\n![a](img/a.webp)\n\n1. Відкрийте альбом.\n2. Натисніть «Зберегти».\n\n## Що побачить відвідувач\n\nАбзац.';
+	assert.equal(extractDescription(body), 'Відкрийте альбом. Натисніть «Зберегти».');
+});
+test('extractDescription: never reads past the first ## heading or into code', () => {
+	assert.equal(extractDescription('\n```\nкод\n```\n\n## Розділ\n\nАбзац.'), null);
+});
+test('extractDescription: cuts at a word boundary with an ellipsis', () => {
+	const d = extractDescription(`\n${'слово '.repeat(60)}`, 40);
+	assert.ok(d.length <= 40 && d.endsWith('…') && !d.includes(' …'));
+});
+test('extractDescription: puts the description right after the title in the frontmatter', async () => {
+	const fm = buildFm({ title: 'T', description: 'Опис.', order: 1, editUrl: 'u' });
+	assert.match(fm, /^---\ntitle: "T"\ndescription: "Опис."\nsidebar:/);
+	assert.doesNotMatch(buildFm({ title: 'T', order: 1, editUrl: 'u' }), /description/);
+});
+test('extractDescription: a long page whose lead lists its short articles takes their titles', () => {
+	const body = '\n**Лише адміністратор.**\n\n**Де знайти:** меню.\n\nКоротка стаття: [Як отримати архів](../a/).\n\nКороткі статті на одне завдання:\n\n- [Як написати новину](../a/)\n- [Як запланувати новину](../b/)\n\n## Далі';
+	assert.equal(extractDescription(body), 'Як написати новину; як запланувати новину.');
+});
+test('extractDescription: keeps whole sentences when they fill at least half of the room', () => {
+	assert.equal(extractDescription('\nПерше речення тут. Друге речення, що вже не влазить у межу.', 30), 'Перше речення тут.');
+	assert.equal(extractDescription('\nДуже довге перше речення без жодної крапки до самої межі тексту.', 50).endsWith('…'), true);
+});

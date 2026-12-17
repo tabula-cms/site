@@ -13,6 +13,7 @@
 // «Для кого» (all three roles) at the end. `print: 'checklist'` prints only the list of «Закон і сайт школи»
 // (ChecklistTable.astro, mode 'print'). FirstRefs.astro gives the first [n] of each source its anchor.
 import Product from './Product.astro';
+import { pageTitle } from '../lib/structured-data.mjs';
 import RoleSwitcher from '../components/product/audience/RoleSwitcher.astro';
 import ServiceNav from '../components/product/audience/ServiceNav.astro';
 import FirstRefs from '../components/product/audience/FirstRefs.astro';
@@ -31,15 +32,18 @@ interface Props {
 	description: string;
 	hero: keyof typeof HEROES;
 	headings: { depth: number; slug: string; text: string }[];
+	structuredData?: object[];
+	ogImage?: { src: ImageMetadata; alt: string };
+	seoTitle?: string;
 }
-const { title, description, hero: key, headings } = Astro.props;
+const { title, description, hero: key, headings, structuredData = [], ogImage, seoTitle } = Astro.props;
 const hero = HEROES[key];
 if (!hero) throw new Error(`RolePage: no hero "${key}" in src/config/audience.mjs`);
 const items = Array.isArray(hero.toc) ? hero.toc : hero.toc ? tocItems(headings, (h: { slug: string; text: string }) => (/[^\x00-\x7f]/.test(h.slug) ? slugUk(h.text) : h.slug)) : [];
 const pageUrl = new URL(Astro.url.pathname, Astro.site ?? 'https://tabula-cms.github.io').href;
 ---
 
-<Product title={`${title} — Tabula`} description={description}>
+<Product title={pageTitle(title, seoTitle)} description={description} structuredData={structuredData} ogImage={ogImage}>
 	{hero.role && <RoleSwitcher current={hero.role} />}
 	{hero.service && <ServiceNav current={hero.service} />}
 	<article
