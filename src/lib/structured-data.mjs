@@ -135,6 +135,20 @@ export function faqNode(items) {
 	};
 }
 
+/**
+ * A calendar day as the start of that day in Kyiv with its offset (+02:00 in winter, +03:00 in summer): Google reads a bare
+ * `YYYY-MM-DD` in `dateModified` as a date without a time zone and flags it.
+ */
+export function kyivDayStart(day) {
+	if (!/^\d{4}-\d{2}-\d{2}$/.test(day)) return day;
+	// The offset Kyiv has at noon UTC of that day (no switch of the clocks happens near noon).
+	const name = new Intl.DateTimeFormat('en-US', { timeZone: 'Europe/Kyiv', timeZoneName: 'longOffset' })
+		.formatToParts(new Date(`${day}T12:00:00Z`))
+		.find((p) => p.type === 'timeZoneName').value;
+	const offset = name === 'GMT' ? '+00:00' : name.replace('GMT', '');
+	return `${day}T00:00:00${offset}`;
+}
+
 /** A page that is an article (the law page): its title, description, address and the date its text was checked. */
 export function articleNode(root, { url, headline, description, dateModified, image }) {
 	return {
@@ -144,7 +158,7 @@ export function articleNode(root, { url, headline, description, dateModified, im
 		url,
 		mainEntityOfPage: url,
 		inLanguage: 'uk',
-		dateModified,
+		dateModified: kyivDayStart(dateModified),
 		...(image ? { image } : {}),
 		author: { '@id': ids(root).organization },
 		publisher: { '@id': ids(root).organization },

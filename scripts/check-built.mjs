@@ -875,7 +875,8 @@ export function checkStructuredData(html, { page = null, priceYearUah = offer.pr
 	if (page === LAW_PAGE_SLUG) {
 		const article = ofType("Article")[0];
 		if (!article) problems.push("no Article in the structured data");
-		else if (article.dateModified !== lawDate) problems.push(`the Article dateModified is ${article.dateModified}, expected ${lawDate}`);
+		else if (!new RegExp(`^${lawDate}T\\d{2}:\\d{2}:\\d{2}[+-]\\d{2}:\\d{2}$`).test(article.dateModified ?? ''))
+			problems.push(`the Article dateModified is ${article.dateModified}, expected ${lawDate} with a time and a time zone`);
 	}
 	return problems;
 }
