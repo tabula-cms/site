@@ -20,7 +20,9 @@
 // shown: a caption says it happens.
 //
 // Environment: TABULA_DIR (default ../tabula), CLOUD_DIR (default ../cloud), FILM_MUSIC (default ~/Downloads/Easy
-// Lemon.mp3: the track credited under every player, THIRD_PARTY_LICENSES.md), FILM_SKIP_BUILD=1 (reuse dist-film/).
+// Lemon.mp3: the track credited under every player, THIRD_PARTY_LICENSES.md), FILM_SKIP_BUILD=1 (reuse dist-film/),
+// FILM_OUT (another folder for the result: a trial). The camera is scripts/lib/smooth-camera.mjs: the film is played slower
+// than it is shown and put together picture by picture, so a run takes about ten minutes.
 
 import { spawnSync } from 'node:child_process';
 import { createServer, request as httpRequest } from 'node:http';
@@ -32,6 +34,7 @@ import { fileURLToPath } from 'node:url';
 import { chromium } from 'playwright';
 import sharp from 'sharp';
 import { offer } from '../src/config/offer.mjs';
+import { FPS, loadClipLib, startCamera, toReal } from './lib/smooth-camera.mjs';
 
 const require = createRequire(import.meta.url);
 const root = fileURLToPath(new URL('../', import.meta.url));
@@ -197,7 +200,7 @@ async function main() {
 	if (!existsSync(music)) throw new Error(`film: no music at ${music} (FILM_MUSIC)`);
 	buildSite();
 
-	const clipLib = require(path.join(tabulaDir, 'scripts', 'guide-screens', 'clip.js'));
+	const clipLib = loadClipLib(path.join(tabulaDir, 'scripts', 'guide-screens', 'clip.js'));
 	const { startSeededSite } = require(path.join(tabulaDir, 'test', 'helpers', 'seededSite.js'));
 	const { startFakeControlPlane } = require(path.join(tabulaDir, 'test', 'helpers', 'fakeControlPlane.js'));
 	const letters = require(path.join(cloudDir, 'control', 'src', 'letters.js'));
@@ -238,7 +241,6 @@ async function main() {
 	try {
 		const context = await browser.newContext({
 			viewport: clipLib.VIEW,
-			recordVideo: { dir: videoDir, size: clipLib.VIEW },
 			locale: 'uk-UA',
 			colorScheme: 'light',
 			reducedMotion: 'reduce',
@@ -269,32 +271,34 @@ async function main() {
 			}),
 		);
 		const page = await context.newPage();
-		const pageStarted = Date.now();
+		const camera = await startCamera(page, path.join(videoDir, 'frames'));
 		const open = async (address) => {
 			await page.goto(`${proxy.origin}${address}`, { waitUntil: 'networkidle' });
 		};
-		const clip = clipLib.makeClip(page);
+		const clip = camera.direct(clipLib.makeClip(page));
 		await record({ page, open, clip });
 		await clip.finish();
-		const recorded = page.video();
+		const ended = await camera.stop();
 		await context.close();
-		const lead = Math.max(0, (clip.state.beganAt - pageStarted) / 1000 - 0.15);
-		const posterAt = Math.max(0, (posterMark - pageStarted) / 1000 - lead + 2);
-		const made = await clipLib.finishClip({ raw: await recorded.path(), dir: videoDir, name: FILM_NAME, lead, music });
+		const film = path.join(videoDir, `${FILM_NAME}.mp4`);
+		const poster = path.join(videoDir, `${FILM_NAME}.webp`);
+		const put = await camera.assemble({ from: toReal(clip.state.beganAt), to: ended, file: film, view: clipLib.VIEW, music });
+		console.log(`film: ${put.pictures} pictures, ${FPS} frames a second (drawn every ${put.pace.toFixed(1)} ms, 95 % within ${put.slowest.toFixed(1)} ms), pages dissolve at ${put.dissolves.map((t) => t.toFixed(1)).join(', ')} s`);
+		const posterAt = put.at(posterMark) + 2.5;
 		for (const note of clip.state.notes) console.warn(`film: ${note}`);
 		// The poster is the moment the site works and the setup guide begins (a frame of our own home would read as a page in a
 		// page): the caption that says so is on screen.
-		const png = spawnSync('ffmpeg', ['-v', 'error', '-ss', String(posterAt), '-i', made.mp4, '-frames:v', '1', '-f', 'image2pipe', '-vcodec', 'png', '-']);
-		await sharp(png.stdout).resize({ width: 1280 }).webp({ quality: 80 }).toFile(made.poster);
+		const png = spawnSync('ffmpeg', ['-v', 'error', '-ss', String(posterAt), '-i', film, '-frames:v', '1', '-f', 'image2pipe', '-vcodec', 'png', '-']);
+		await sharp(png.stdout).resize({ width: 1280 }).webp({ quality: 80 }).toFile(poster);
 		for (const [from, ext] of [
-			[made.mp4, 'mp4'],
-			[made.poster, 'webp'],
+			[film, 'mp4'],
+			[poster, 'webp'],
 		]) {
-			const to = path.join(outDir, `${FILM_NAME}.${ext}`);
+			const to = path.join(process.env.FILM_OUT || outDir, `${FILM_NAME}.${ext}`);
 			spawnSync('cp', [from, to]);
 			console.log(`film: ${path.relative(root, to)} — ${Math.round(statSync(to).size / 1024)} KB`);
 		}
-		console.log(`film: ${made.seconds.toFixed(1)} s`);
+		console.log(`film: ${put.seconds.toFixed(1)} s`);
 	} finally {
 		await browser.close();
 		await site.stop();
@@ -330,6 +334,9 @@ async function record({ page, open, clip }) {
 	});
 	await clip.fill(field('edrpou'), edrpouFor('2015479'));
 	await clip.fill(field('email'), HEAD.email);
+	// Leaving the field shows the line about the mail service, which moves the form down: before the next press, not under it.
+	await field('email').blur();
+	await clip.hold(600);
 	await clip.say('Назва закладу й населений пункт', [field('school'), field('place')], { read: false });
 	await clip.fill(field('school'), SCHOOL);
 	await clip.fill(field('place'), PLACE);
@@ -352,9 +359,9 @@ async function record({ page, open, clip }) {
 	// 2. The letters.
 	await clip.visit(open, '/__film/mail-1', 'Пошта закладу');
 	await clip.say('Одразу надходить лист: заявку отримано', page.locator('article h1'));
-	await clip.hold(1500);
+	await clip.hold(900);
 	await clip.visit(open, '/__film/mail-2', 'Ми телефонуємо, відповідаємо на запитання й створюємо сайт', {
-		hold: 3200,
+		hold: 2400,
 	});
 	await clip.say('Коли сайт готовий, надходить лист з адресою й кодом першого запуску', page.locator('article h1'));
 	await clip.say('Код діє, доки ви не створите обліковий запис. Не пересилайте цей лист', page.locator('.code'));
@@ -367,10 +374,9 @@ async function record({ page, open, clip }) {
 		const code = globalThis.document.getElementById('code');
 		if (code) code.style.webkitTextSecurity = 'disc';
 	});
-	await clip.say('Перший запуск: введіть код з листа й натисніть «Далі»', [page.locator('#code'), go()], {
-		read: false,
-	});
+	await clip.say('Перший запуск: введіть код з листа', page.locator('#code'), { read: false });
 	await clip.fill(page.locator('#code'), 'e2e0-setup-code');
+	await clip.say('Натисніть «Далі»', go());
 	await press(go());
 	await clip.say('Повна назва закладу — так, як у статуті', page.locator('#site_name'), { read: false });
 	await clip.fill(page.locator('#site_name'), SCHOOL);
@@ -404,7 +410,7 @@ async function record({ page, open, clip }) {
 	await press(go());
 	await clip.say('Крок 3 — шаблон. Праворуч видно, як виглядатиме сайт', page.locator('#guide-template-title'));
 	await press(page.locator('label.card', { hasText: 'Газета' }));
-	await clip.hold(1500);
+	await clip.hold(900);
 	await clip.say('Подобається? «Зберегти й далі». Змінити шаблон можна будь-коли', go());
 	await press(go());
 	await clip.say('Кольори шаблону можна лишити як є', heading());
