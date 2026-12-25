@@ -1,10 +1,13 @@
 ---
-// Section 9: Панель. Six things the panel does, each with its own screen, and five short lines under them.
+// Section 9: Панель. Six things the panel does, each with its own screen, and one link to the guide under them.
 // The six steps are tabs (src/scripts/tabs.js, the same idea as the templates): choosing a step shows its screen on
 // the laptop. Without JavaScript the tablist is hidden and the six panels are shown one under another, each with its
 // heading and text.
 import Shot from '../Shot.astro';
 import { shots } from '../shots';
+
+const base = import.meta.env.BASE_URL;
+const root = base.endsWith('/') ? base : `${base}/`;
 
 // The first two texts are the mockup's own strings; «кожна версія» became «попередні версії» because the news
 // editor's «Історія» keeps the last 50 versions (docs/editor/novyny.md), not every one.
@@ -90,5 +93,9 @@ const steps = [
 		</div>
 	</div>
 	<div class="wrap panel__foot">
+		<div class="panel__guide reveal">
+			<p>У посібнику покроково описано, як додати новину, документ чи фотоальбом. До частини статей є відео.</p>
+			<p class="section-more"><a href={`${root}editor/`}>Посібник редактора</a></p>
+		</div>
 	</div>
 </section>
