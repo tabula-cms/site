@@ -249,6 +249,9 @@ async function main() {
 							const handle = tabs.nth(i);
 							const name = (await handle.textContent()).trim();
 							await handle.click();
+							// Back to the top before the scan: the click leaves the page scrolled where the fonts' heights put it, and a
+							// link that happens to lie half under the sticky header there is reported as too small a target.
+							await tab.evaluate(() => window.scrollTo({ top: 0, behavior: 'instant' }));
 							violations += await scan(tab, `/ @ ${width}px, tablist ${list + 1}, tab «${name}»`, started);
 						}
 					}

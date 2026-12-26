@@ -449,6 +449,8 @@ export const startWays = Object.freeze([
 	{
 		id: 'sami',
 		short: 'Після першого входу панель сама запитає назву, логотип і вигляд. Допоможе посібник.',
+		// The word of `short` that Ways.astro links to the guide's landing.
+		guideWord: 'посібник',
 		title: 'Налаштуєте самі',
 		note: 'Близько 10 хвилин',
 		free: false,

@@ -41,7 +41,13 @@ const count = tryOpen ? 'чотири' : 'три';
 									{way.title}
 									<span class="numbered__way-note">{way.note.toLowerCase()}</span>
 								</p>
-								<p>{way.short}</p>
+								{way.guideWord ? (
+									<p>
+										{way.short.split(way.guideWord)[0]}<a href={`${root}editor/`}>{way.guideWord}</a>{way.short.split(way.guideWord)[1]}
+									</p>
+								) : (
+									<p>{way.short}</p>
+								)}
 							</div>
 						))
 					}

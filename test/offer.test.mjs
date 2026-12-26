@@ -355,6 +355,9 @@ test('freeStart and startWays: covered by includes, plain texts, the free ways m
 		}
 	}
 	assert.deepEqual(startWays.map((w) => w.free), [true, true, false]);
+	// The home links this word of `short` to the guide (Ways.astro): it stands there exactly once.
+	const own = startWays.find((w) => w.id === 'sami');
+	assert.equal(own.short.split(own.guideWord).length, 2);
 });
 
 test('issue #85: the first paid year by п. 4.7 — 3 600 for 1 April 2027, pro rata for a start inside a quarter', () => {
